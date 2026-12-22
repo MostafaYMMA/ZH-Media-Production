@@ -107,7 +107,6 @@ webp files in the new order and edit the array. Cards are framed stills only; no
 - The **founder** photo/name/story on `about.html` is a placeholder monogram (`Zeyad Hazem`).
 - The **"The receipts"** testimonials on Home (names / handles / quotes / numbers) are placeholders.
 - The **#clients roster** has 18 real cards. Two display names are guessed from the handle (`@itskaty___`, `@sakr_procoaching`) — confirm those.
-- Email (`hello@zhpersonalbranding.com`), address, and the footer Instagram link (`#` href) are placeholders.
 
 ### Contact form
 

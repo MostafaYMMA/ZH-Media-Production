@@ -138,7 +138,8 @@ sales video); `robots.txt` and `sitemap.xml` sit at the root; share cards and ic
 `assets/images/seo/`. These URLs are **absolute on purpose**, so copies such as GitHub Pages point
 search engines at production. A new domain means changing them in both documents, the redirect
 stubs, `robots.txt` and `sitemap.xml`. Keep the structured data to facts the page shows. The
-Instagram account (`sameAs`, contact card, footer) is `@zeyad_h.kamal`. Still missing: proof that the contact email exists.
+Instagram account (`sameAs`, contact card, footer) is `@zeyad_h.kamal`. The contact
+email is `zeyadhazem111@gmail.com`.
 
 ## Sales video
 
