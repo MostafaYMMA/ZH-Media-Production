@@ -13,3 +13,21 @@
   width: 100%;
   height: 100%;
 }
+
+/* A social account as icon + handle (contact card and footer). */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.social-link svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.social-link:hover {
+  color: var(--color-accent);
+}

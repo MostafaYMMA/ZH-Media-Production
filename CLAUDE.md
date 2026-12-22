@@ -137,8 +137,8 @@ Production is **https://zh-personal-branding.vercel.app** (Vercel, serving `main
 sales video); `robots.txt` and `sitemap.xml` sit at the root; share cards and icons are in
 `assets/images/seo/`. These URLs are **absolute on purpose**, so copies such as GitHub Pages point
 search engines at production. A new domain means changing them in both documents, the redirect
-stubs, `robots.txt` and `sitemap.xml`. Keep the structured data to facts the page shows. Still
-missing: the Instagram URL (`sameAs`) and proof that the contact email exists.
+stubs, `robots.txt` and `sitemap.xml`. Keep the structured data to facts the page shows. The
+Instagram account (`sameAs`, contact card, footer) is `@zeyad_h.kamal`. Still missing: proof that the contact email exists.
 
 ## Sales video
 
@@ -242,7 +242,7 @@ falls back to English. **Adding a runtime string means adding it to both diction
   HTML `<head>`/footer **and** the `@import`s in `main.css`. GitHub Pages caches assets ~10 min
   and mobile browsers hold them much longer, so **bump every `?v=` in lockstep whenever you touch
   CSS or JS** or a redeploy won't reach people — and **both** HTML documents, not just
-  the one you were looking at. Currently `v=43`.
+  the one you were looking at. Currently `v=44`.
 - **Accessibility floor:** keep visible focus (a branded `:focus-visible` volt ring is wired in
   `reset.css`), honor `prefers-reduced-motion` (`reset.css` + animation modules), and keep
   decorative elements `aria-hidden`. **Don't skip heading levels** — the aside/footer labels are

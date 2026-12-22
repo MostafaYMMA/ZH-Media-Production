@@ -237,3 +237,9 @@ html[dir="rtl"] .transformation__who span {
     margin-right: auto;
   }
 }
+
+/* The footer email is a block with its own dir="ltr", so `start` would pin it
+   to the left, away from the lines around it. */
+html[dir="rtl"] .footer__column > a {
+  text-align: right;
+}
