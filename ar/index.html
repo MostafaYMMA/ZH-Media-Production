@@ -3,17 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZH Personal Branding — محتوى لكباتن اللياقة</title>
-  <meta name="description" content="ZH Personal Branding بتبني البراند الشخصي لكباتن اللياقة — كتابة السكريبت، التصوير، ومونتاج الريلز والفيديوهات القصيرة، على يد فريق طالع من الجيم." />
+  <title>ZH Personal Branding | تسويق وصناعة محتوى للكباتن في مصر</title>
+  <meta name="description" content="بنبني البراند الشخصي لكباتن الفتنس في مصر: سكريبت وتصوير ومونتاج 12 أو 24 ريل في الشهر، وإنت ركّز في التدريب. شوف النتايج واحجز مكالمة." />
   <script>document.documentElement.classList.add("js");</script>
   <!-- This build lives one directory below the site root, so the data files
        (projects.js, media-config.js) prefix their root-relative paths with this.
        The English build at / leaves it unset. -->
   <script>window.ZH = window.ZH || {}; window.ZH.base = "../";</script>
+  <!-- SEO. Absolute URLs on the production address on purpose: any other copy of
+       the site (GitHub Pages, previews) then points search engines at this one.
+       If the domain changes, change it here, in sitemap.xml and in robots.txt. -->
+  <link rel="canonical" href="https://zh-personal-branding.vercel.app/ar/" />
   <!-- Two documents, one site: English at /, Arabic at /ar/. -->
   <link rel="alternate" hreflang="en" href="https://zh-personal-branding.vercel.app/" />
   <link rel="alternate" hreflang="ar" href="https://zh-personal-branding.vercel.app/ar/" />
   <link rel="alternate" hreflang="x-default" href="https://zh-personal-branding.vercel.app/" />
+
+  <!-- The preview card WhatsApp, Instagram and others show for a shared link. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZH Personal Branding" />
+  <meta property="og:title" content="ZH Personal Branding | تسويق وصناعة محتوى للكباتن في مصر" />
+  <meta property="og:description" content="بنبني البراند الشخصي لكباتن الفتنس في مصر: سكريبت وتصوير ومونتاج 12 أو 24 ريل في الشهر، وإنت ركّز في التدريب. شوف النتايج واحجز مكالمة." />
+  <meta property="og:url" content="https://zh-personal-branding.vercel.app/ar/" />
+  <meta property="og:image" content="https://zh-personal-branding.vercel.app/assets/images/seo/share-ar.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="براند شخصي لكباتن الفتنس. ZH Personal Branding، القاهرة." />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/seo/icon-96.png" />
+  <link rel="apple-touch-icon" href="../assets/images/seo/icon-180.png" />
+
+  <!-- Business details for search engines. Only facts the page itself shows.
+       TODO: add "sameAs" with the Instagram URL once known. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://zh-personal-branding.vercel.app/#business",
+        "name": "ZH Personal Branding",
+        "url": "https://zh-personal-branding.vercel.app/",
+        "description": "بنبني البراند الشخصي لكباتن الفتنس في مصر: سكريبت وتصوير ومونتاج 12 أو 24 ريل في الشهر، وإنت ركّز في التدريب. شوف النتايج واحجز مكالمة.",
+        "image": "https://zh-personal-branding.vercel.app/assets/images/seo/share-ar.jpg",
+        "logo": "https://zh-personal-branding.vercel.app/assets/images/seo/icon-512.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "القاهرة",
+          "addressCountry": "EG"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Egypt"
+        },
+        "knowsLanguage": [
+          "ar",
+          "en"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "كتابة السكريبت"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "تصوير الفيديو"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "مونتاج الريلز والفيديوهات القصيرة"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "بناء البراند الشخصي للكباتن"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://zh-personal-branding.vercel.app/#website",
+        "name": "ZH Personal Branding",
+        "url": "https://zh-personal-branding.vercel.app/",
+        "inLanguage": [
+          "en",
+          "ar"
+        ],
+        "publisher": {
+          "@id": "https://zh-personal-branding.vercel.app/#business"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://zh-personal-branding.vercel.app/ar/#sales-video",
+        "name": "إزاي تقدر توصل لـ ٥٠ ألف جنيه/شهر من الأونلاين كوتشينج من الـ organic content",
+        "description": "فيديو دقيقة عن مشاكل المحتوى اللي بتقابل كباتن الفتنس، وإزاي ZH Personal Branding بتشيل البلان والسكريبت والتصوير والمونتاج.",
+        "thumbnailUrl": "https://zh-personal-branding.vercel.app/assets/media/posters/sales-video.webp",
+        "contentUrl": "https://zh-personal-branding.vercel.app/assets/media/sales-video.mp4",
+        "uploadDate": "2026-12-22T18:00:00+02:00",
+        "duration": "PT1M3S",
+        "inLanguage": "ar",
+        "publisher": {
+          "@id": "https://zh-personal-branding.vercel.app/#business"
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

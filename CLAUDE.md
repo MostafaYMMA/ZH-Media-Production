@@ -130,6 +130,16 @@ their copy, asset prefix and the `<html lang dir>` line:
   NOT inside `.navbar__links` (the 980px breakpoint was measured against that row).
 - **`hreflang`** — three tags per document, pointing at the Vercel production URL.
 
+## SEO
+
+Production is **https://zh-personal-branding.vercel.app** (Vercel, serving `main`). Both documents'
+`<head>`s carry a canonical, `hreflang`, Open Graph tags and one JSON-LD block (business, website,
+sales video); `robots.txt` and `sitemap.xml` sit at the root; share cards and icons are in
+`assets/images/seo/`. These URLs are **absolute on purpose**, so copies such as GitHub Pages point
+search engines at production. A new domain means changing them in both documents, the redirect
+stubs, `robots.txt` and `sitemap.xml`. Keep the structured data to facts the page shows. Still
+missing: the Instagram URL (`sameAs`) and proof that the contact email exists.
+
 ## Sales video
 
 `.sales` (titled cover, under the hero) → `.cinema` (`<dialog>` with the shared `.vplayer` at
