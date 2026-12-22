@@ -17,7 +17,7 @@ window.ZH = window.ZH || {};
     card.setAttribute("data-glow", "");
 
     const beforeMedia = project.before
-      ? `<img class="project-card__poster" src="${project.before}" alt="${project.beforeAlt}" loading="lazy" width="536" height="838" />`
+      ? `<img class="project-card__poster" src="${project.before}" alt="${project.beforeAlt}" loading="lazy" width="540" height="960" />`
       : `<div class="project-card__placeholder"><span>${tr("work.beforeSoon")}</span></div>`;
 
     card.innerHTML = `
@@ -33,8 +33,8 @@ window.ZH = window.ZH || {};
             src="${project.thumbnail}"
             alt="${project.alt || tr("work.reelAlt")}"
             loading="lazy"
-            width="536"
-            height="838"
+            width="540"
+            height="960"
           />
         </div>
       </div>

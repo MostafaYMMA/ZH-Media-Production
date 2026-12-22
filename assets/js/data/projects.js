@@ -1,12 +1,8 @@
-// The Work section: Before / After pairs, by views.
-// "After" is one of our reels — hand-picked, best first. Each
-// screenshot in assets/images/reels/ already shows its view count; `views`
-// here is what the card prints under it, in the volt "after" figure.
-// "Before" is the same coach's reel from before they worked with us. Those
-// are not in yet: while `before` is null the card draws a "coming soon" frame
-// and the before figure reads as a dash. To fill one in, drop the still into
-// assets/images/reels/ and set `before` to its file name and `beforeViews` to
-// its count (same "123K" style as `views`). No video playback — stills only.
+// The Work section: Before / After pairs, by views, highest "after" first.
+// Both reels in a pair belong to the same creator, and every pair is complete:
+// a reel with no match stays out of this list. Stills live in
+// assets/images/reels/ at 9:16 with the view count kept in frame bottom-left;
+// `views` / `beforeViews` repeat it under the card. Stills only, no playback.
 window.ZH = window.ZH || {};
 
 /* Thumbnail paths are written relative to the site root. The English build at
@@ -14,12 +10,23 @@ window.ZH = window.ZH || {};
    documents — see the note in index.html. This file has no IIFE, so the prefix
    is read inline rather than parked in a global. */
 window.ZH.projects = [
-  { after: "reel-01", views: "2.4M", before: null, beforeViews: null },
-  { after: "reel-02", views: "2.4M", before: null, beforeViews: null },
-  { after: "reel-05", views: "2.2M", before: null, beforeViews: null },
-  { after: "reel-03", views: "1.3M", before: null, beforeViews: null },
-  { after: "reel-15", views: "1M", before: null, beforeViews: null },
-  { after: "reel-04", views: "987K", before: null, beforeViews: null },
+  { after: "pair-01-after", views: "2.8M", before: "pair-01-before", beforeViews: "1,872" },
+  { after: "pair-02-after", views: "2.5M", before: "pair-02-before", beforeViews: "3,298" },
+  { after: "reel-01", views: "2.4M", before: "pair-03-before", beforeViews: "3,945" },
+  { after: "reel-05", views: "2.2M", before: "pair-04-before", beforeViews: "2,665" },
+  { after: "pair-05-after", views: "2.1M", before: "pair-05-before", beforeViews: "7,100" },
+  { after: "pair-06-after", views: "2.1M", before: "pair-06-before", beforeViews: "5,684" },
+  { after: "pair-07-after", views: "1.4M", before: "pair-07-before", beforeViews: "4,343" },
+  { after: "reel-03", views: "1.3M", before: "pair-08-before", beforeViews: "4,279" },
+  { after: "reel-15", views: "1M", before: "pair-09-before", beforeViews: "4,638" },
+  { after: "reel-04", views: "987K", before: "pair-10-before", beforeViews: "4,343" },
+  { after: "pair-11-after", views: "789K", before: "pair-11-before", beforeViews: "2,142" },
+  { after: "pair-12-after", views: "508K", before: "pair-12-before", beforeViews: "5,380" },
+  { after: "pair-13-after", views: "503K", before: "pair-13-before", beforeViews: "8,270" },
+  { after: "reel-11", views: "364K", before: "pair-14-before", beforeViews: "5,404" },
+  { after: "pair-15-after", views: "324K", before: "pair-15-before", beforeViews: "11.7K" },
+  { after: "pair-16-after", views: "225K", before: "pair-16-before", beforeViews: "7,715" },
+  { after: "pair-17-after", views: "184K", before: "pair-17-before", beforeViews: "799" },
 ].map(function (pair) {
   var dir = (window.ZH.base || "") + "assets/images/reels/";
   return {

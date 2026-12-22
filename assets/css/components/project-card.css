@@ -68,7 +68,7 @@
    cropped, and so the space is reserved before the lazy image loads. */
 .project-card__media {
   position: relative;
-  aspect-ratio: 9 / 14;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: var(--color-surface);
 }
@@ -83,11 +83,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The older stills are a touch wider than 9:16. Anchoring here trims their far
+     side, never the view count in the bottom-left corner. */
+  object-position: left bottom;
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
 .project-card__media:hover .project-card__poster {
   transform: scale(1.04);
+}
+
+/* The shared tag is a faint tint made for dark screenshots; reels can be any
+   brightness, so "before" gets a solid dark plate here. */
+.project-card__media .transformation__tag:not(.transformation__tag--after) {
+  background: rgba(4, 12, 24, 0.78);
 }
 
 /* Until the real "before" still lands. */
