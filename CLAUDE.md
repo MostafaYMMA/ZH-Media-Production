@@ -307,8 +307,8 @@ rather than per-page.
 - **Account transformations** — replaces the old "Coaches we've filmed" featured-reels grid.
   Six real profiles as stacked Before/After Instagram screenshots + the follower jump
   (`+delta`, `before → after`). Component in `components/transformations.css`; images (web-ready
-  webp) in `assets/images/results/`. Follower counts are real; the 30–60 day
-  timeframe on the first four is still to be confirmed; the last two (4 months) are confirmed.
+  webp) in `assets/images/results/`. Follower counts and
+  durations are real, confirmed by the studio.
 - **"The receipts" testimonials** — result-first proof cards (a growth number → quote →
   initials-monogram attribution). Component in `components/testimonials.css`.
 
@@ -366,7 +366,7 @@ hero (headline now `<h2>`); the footer carries the one closing CTA.
   real, colour-graded still is in.
 - **Placeholder copy to swap** (each flagged with an HTML comment): the "The receipts"
   testimonials on Home (names / handles / quotes / growth numbers) and the founder name
-  (`Ziad Hazem`) + story + monogram on About.
+  (`Zeyad Hazem`) + story + monogram on About.
 - **`#clients` roster** — 18 real cards. Two names are best-guesses from the handle
   (`@itskaty___` → "Katy", `@sakr_procoaching` → "Sakr Pro Coaching") since those screenshots
   had no Latin display name — confirm/replace. A few avatars are full-body or busy crops (the

@@ -104,7 +104,7 @@ webp files in the new order and edit the array. Cards are framed stills only; no
 ### Placeholder content still to replace
 
 - The **home hero image** points at a random `picsum.photos` image — swap for a real coach still.
-- The **founder** photo/name/story on `about.html` is a placeholder monogram (`Ziad Hazem`).
+- The **founder** photo/name/story on `about.html` is a placeholder monogram (`Zeyad Hazem`).
 - The **"The receipts"** testimonials on Home (names / handles / quotes / numbers) are placeholders.
 - The **#clients roster** has 18 real cards. Two display names are guessed from the handle (`@itskaty___`, `@sakr_procoaching`) — confirm those.
 - Email (`hello@zhpersonalbranding.com`), address, and the footer Instagram link (`#` href) are placeholders.
