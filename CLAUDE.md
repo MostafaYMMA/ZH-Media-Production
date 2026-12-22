@@ -148,7 +148,8 @@ on the frame it was left at, and it also shows once the cover has scrolled away)
 `components/sales-video.css`. The card stays away once it was closed (sessionStorage), and never shows over the form. URLs live in `media-config.js`:
 `salesVideo` (nothing downloads until start is pressed) and the optional silent loop
 `salesPreview`. Both are live;
-the voice notes are still `ready: false`.
+the voice-note section (`#feedback`) was removed until real recordings exist. Its markup is in git
+history (commit `159c499`); its CSS, player code and `voiceNote1–4` config entries are kept for its return.
 
 ### How the RTL build actually mirrors
 
