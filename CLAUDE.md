@@ -296,8 +296,8 @@ rather than per-page.
 - **Account transformations** — replaces the old "Coaches we've filmed" featured-reels grid.
   Six real profiles as stacked Before/After Instagram screenshots + the follower jump
   (`+delta`, `before → after`). Component in `components/transformations.css`; images (web-ready
-  webp) in `assets/images/results/`. Follower counts are real; the "one to three months"
-  timeframe is an approximate claim flagged in an HTML comment.
+  webp) in `assets/images/results/`. Follower counts are real; the 30–60 day
+  timeframe on the first four is still to be confirmed; the last two (4 months) are confirmed.
 - **"The receipts" testimonials** — result-first proof cards (a growth number → quote →
   initials-monogram attribution). Component in `components/testimonials.css`.
 
