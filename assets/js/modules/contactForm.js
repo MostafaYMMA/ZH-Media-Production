@@ -21,7 +21,7 @@ window.ZH = window.ZH || {};
 
    What this file does defensively: trims, caps length, strips control &
    zero-width characters, rejects angle brackets / HTML tags and null bytes,
-   and strictly format-checks name / phone / handle, and allowlists every
+   strictly format-checks name / phone, tidies the account box, and allowlists every
    multiple-choice answer. The free-text
    message keeps normal punctuation (it's legitimate) but is bounded and
    control-stripped. Send the returned `data` object to your backend, never the
@@ -36,7 +36,7 @@ window.ZH = window.ZH || {};
     return window.ZH.t ? window.ZH.t.apply(null, arguments) : arguments[0];
   }
 
-  var LIMITS = { name: 80, phone: 32, handle: 30, message: 2000 };
+  var LIMITS = { name: 80, phone: 32, handle: 300, message: 2000 };
 
   // Phone, not email: the booking is handed off to WhatsApp, so a number is
   // what the studio can actually act on. Punctuation people really type is
@@ -60,6 +60,20 @@ window.ZH = window.ZH || {};
   }
 
   var HANDLE_RE = /^@?[A-Za-z0-9._]{1,30}$/;
+  // A pasted profile link, with or without https:// and the ?igsh=... tracking
+  // tail the apps add when someone taps "share profile".
+  var PROFILE_RE =
+    /^(?:https?:\/\/)?(?:(?:www|m)\.)?(instagram\.com|tiktok\.com)\/(@?[A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$/i;
+
+  // The account box takes a name OR a link and never blocks a booking over its
+  // shape: a bare name gains its @, a profile link loses its tracking tail, and
+  // anything else (a display name, a short share link) is passed on as typed.
+  function tidyAccount(value) {
+    var link = PROFILE_RE.exec(value);
+    if (link) return "https://www." + link[1].toLowerCase() + "/" + link[2];
+    if (HANDLE_RE.test(value) && value.charAt(0) !== "@") return "@" + value;
+    return value;
+  }
   // Letters from any language (\p{L}) + combining marks, space, dot, apostrophe, hyphen.
   var NAME_RE = /^[\p{L}\p{M} .'\-]{1,80}$/u;
   var ALLOWED_TIMESLOTS = ["", "9-12", "12-15", "15-18", "18-21"];
@@ -225,14 +239,14 @@ window.ZH = window.ZH || {};
           firstBad = firstBad || fields.phone;
         }
 
-        // Handle — optional. Letters/numbers/dot/underscore, single leading @.
+        // Account — optional. A name or a link; only HTML-ish input is refused.
         data.handle = clean(fields.handle.value, LIMITS.handle, false);
         if (data.handle) {
-          if (!HANDLE_RE.test(data.handle)) {
+          if (hasAngle(data.handle)) {
             showError(fields.handle, tr("form.handleInvalid"));
             firstBad = firstBad || fields.handle;
-          } else if (data.handle.charAt(0) !== "@") {
-            data.handle = "@" + data.handle;
+          } else {
+            data.handle = tidyAccount(data.handle);
           }
         }
         return firstBad;

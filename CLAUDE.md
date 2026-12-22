@@ -243,7 +243,7 @@ falls back to English. **Adding a runtime string means adding it to both diction
   HTML `<head>`/footer **and** the `@import`s in `main.css`. GitHub Pages caches assets ~10 min
   and mobile browsers hold them much longer, so **bump every `?v=` in lockstep whenever you touch
   CSS or JS** or a redeploy won't reach people — and **both** HTML documents, not just
-  the one you were looking at. Currently `v=44`.
+  the one you were looking at. Currently `v=45`.
 - **Accessibility floor:** keep visible focus (a branded `:focus-visible` volt ring is wired in
   `reset.css`), honor `prefers-reduced-motion` (`reset.css` + animation modules), and keep
   decorative elements `aria-hidden`. **Don't skip heading levels** — the aside/footer labels are
@@ -374,7 +374,8 @@ hero (headline now `<h2>`); the footer carries the one closing CTA.
   source screenshot's own profile pic) — re-crop from `_originals/clients/` if a tighter one is wanted.
 - Contact form has **no backend** yet. `contactForm.js` validates + sanitises the fields
   (name / **phone** / handle / package / preferred time / preferred days / message) and, on
-  success, opens WhatsApp with the details pre-filled — it does not POST anywhere. The field is a
+  success, opens WhatsApp with the details pre-filled — it does not POST anywhere. The account
+  box takes a **name or a link** and never blocks over its shape (`tidyAccount`). The field is a
   **phone number, not an email**: the booking is handed off over WhatsApp, so a number is what the
   studio can act on. Validation checks the digit COUNT (7–15, E.164's ceiling) rather than a shape,
   and folds Arabic-Indic digits to ASCII first, since `\d` does not match what an Arabic keyboard
