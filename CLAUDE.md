@@ -230,7 +230,7 @@ falls back to English. **Adding a runtime string means adding it to both diction
   HTML `<head>`/footer **and** the `@import`s in `main.css`. GitHub Pages caches assets ~10 min
   and mobile browsers hold them much longer, so **bump every `?v=` in lockstep whenever you touch
   CSS or JS** or a redeploy won't reach people — and **both** HTML documents, not just
-  the one you were looking at. Currently `v=40`.
+  the one you were looking at. Currently `v=41`.
 - **Accessibility floor:** keep visible focus (a branded `:focus-visible` volt ring is wired in
   `reset.css`), honor `prefers-reduced-motion` (`reset.css` + animation modules), and keep
   decorative elements `aria-hidden`. **Don't skip heading levels** — the aside/footer labels are
@@ -324,7 +324,7 @@ hero (headline now `<h2>`); the footer carries the one closing CTA.
   placeholder monogram portrait + first-person story + signature), three "why coaches trust us"
   value cards. (The old fictional team section was removed.)
 - **`#work`** — **Before / After by views** ("Same coach. Different numbers."). Pair cards
-  built by `projectGrid.js` from `projects.js`: 17 complete pairs, highest "after"
+  built by `projectGrid.js` from `projects.js`: 11 complete pairs, highest "after"
   first; both reels in a pair belong to the same creator, and a reel without a match stays off. Figures row reuses the `.transformation__*` classes, with
   the after count in volt. Layout is a **2-row horizontally scrolling band** (`.project-scroller` >
   `.project-grid`, `grid-auto-flow: column`), same pattern as `#clients`. **No video playback**.
