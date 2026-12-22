@@ -137,7 +137,8 @@ their copy, asset prefix and the `<html lang dir>` line:
 `components/sales-video.css`. The card stays away once the video was opened or the card was
 closed (sessionStorage), and never shows over the form. URLs live in `media-config.js`:
 `salesVideo` (nothing downloads until start is pressed) and the optional silent loop
-`salesPreview`. Both are `ready: false` until the files are in.
+`salesPreview`. Both are live;
+the voice notes are still `ready: false`.
 
 ### How the RTL build actually mirrors
 
@@ -230,7 +231,7 @@ falls back to English. **Adding a runtime string means adding it to both diction
   HTML `<head>`/footer **and** the `@import`s in `main.css`. GitHub Pages caches assets ~10 min
   and mobile browsers hold them much longer, so **bump every `?v=` in lockstep whenever you touch
   CSS or JS** or a redeploy won't reach people — and **both** HTML documents, not just
-  the one you were looking at. Currently `v=41`.
+  the one you were looking at. Currently `v=42`.
 - **Accessibility floor:** keep visible focus (a branded `:focus-visible` volt ring is wired in
   `reset.css`), honor `prefers-reduced-motion` (`reset.css` + animation modules), and keep
   decorative elements `aria-hidden`. **Don't skip heading levels** — the aside/footer labels are

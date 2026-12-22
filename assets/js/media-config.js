@@ -34,13 +34,13 @@ window.ZH.media = {
     src: "assets/media/sales-video.mp4",
     poster: "assets/media/posters/sales-video.webp",
     type: "video/mp4",
-    ready: false,
+    ready: true,
   },
 
   /* Optional: a few silent seconds that loop over the cover. Keep it under
      ~1.5 MB — this one IS downloaded without a click. Skipped for visitors who
      asked for reduced motion or data saving. */
-  salesPreview: { src: "assets/media/sales-preview.mp4", type: "video/mp4", ready: false },
+  salesPreview: { src: "assets/media/sales-preview.mp4", type: "video/mp4", ready: true },
 
   /* Voice notes — WhatsApp-style audio testimonials */
   voiceNote1: { src: "assets/media/voice-note-1.m4a", type: "audio/mp4", ready: false },
