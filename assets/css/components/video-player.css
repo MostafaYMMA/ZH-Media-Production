@@ -111,6 +111,9 @@
    Control bar — Instagram-Reels style, INSIDE the accent frame
    -------------------------------------------------------------------------- */
 .vplayer__bar {
+  /* A video timeline runs left to right in Arabic too. Without this the range
+     input's thumb follows the page's rtl while its painted fill does not. */
+  direction: ltr;
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;

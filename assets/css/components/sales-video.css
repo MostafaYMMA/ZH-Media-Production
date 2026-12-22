@@ -1,6 +1,6 @@
 /* ==========================================================================
    SALES VIDEO — the titled cover under the hero, the cinema dialog it opens,
-   and the corner card that follows up once the cover has scrolled away.
+   and the corner card the video shrinks into when it is closed (or scrolled past).
    Behaviour lives in js/modules/salesVideo.js; the player inside the dialog is
    the shared .vplayer (video-player.css), re-shaped to 16:9.
    ========================================================================== */
@@ -197,12 +197,13 @@ html.has-dialog {
 }
 
 /* --- corner card ----------------------------------------------------------- */
+/* Physical `right` on purpose: the box sits bottom-right in both languages. */
 .video-card {
   position: fixed;
   z-index: calc(var(--z-nav) - 1);
-  inset-inline-end: var(--gutter);
+  right: var(--gutter);
   inset-block-end: var(--gutter);
-  inline-size: 17rem;
+  inline-size: 18rem;
   animation: cardIn var(--duration-base) var(--ease-out);
 }
 
@@ -216,10 +217,9 @@ html.has-dialog {
 
 .video-card__cover {
   inline-size: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm);
+  display: block;
+  overflow: hidden;
+  padding: 0;
   text-align: start;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-lg);
@@ -228,15 +228,38 @@ html.has-dialog {
   cursor: pointer;
 }
 
+.video-card__thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-bg-deep);
+}
+
+.video-card__thumb img,
+.video-card__thumb canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.video-card__thumb canvas[hidden] {
+  display: none;
+}
+
 .video-card__play {
-  flex: none;
   inline-size: 52px;
   block-size: 52px;
 }
 
 .video-card__title {
+  display: block;
+  padding: 0.6rem var(--space-sm);
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -244,19 +267,19 @@ html.has-dialog {
 .video-card__close {
   position: absolute;
   z-index: 1;
-  inset-block-start: -24px;
-  inset-inline-end: -10px;
+  inset-block-start: -18px;
+  right: -10px;
 }
 
 @media (max-width: 767px) {
   .video-card {
     /* Clear of the sticky "Book a call" bar, whose height stickyCta.js publishes. */
     inset-block-end: calc(var(--sticky-cta-height, 74px) + var(--space-sm));
-    inline-size: 15rem;
+    inline-size: 12rem;
   }
 
   .video-card__title {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
   }
 }
 

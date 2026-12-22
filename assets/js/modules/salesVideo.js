@@ -6,8 +6,10 @@ window.ZH = window.ZH || {};
    The player itself is the shared one (mediaPlayer.js runs first and fills it
    from media-config.js). This file only opens and closes it, dresses the cover
    with the poster / silent preview once those files exist, and decides when the
-   corner card shows: after the cover has scrolled away, unless the video was
-   already opened or the card was closed this visit, and never over the form.
+   corner card shows: once the video has been closed (paused on the frame it was
+   left at; pressing the card carries on from there), or once the cover has
+   scrolled away. Closing the card hides it for the visit, and it never sits
+   over the form.
    ========================================================================== */
 window.ZH.initSalesVideo = function () {
   const section = document.querySelector("[data-sales]");
@@ -31,6 +33,33 @@ window.ZH.initSalesVideo = function () {
 
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saving = navigator.connection && navigator.connection.saveData;
+  /* --- the card's picture: the poster, then the frame the video was left at - */
+  const thumb = card && card.querySelector("[data-card-thumb]");
+  let frame = null;
+  if (thumb && sales && sales.ready && sales.poster) {
+    const still = document.createElement("img");
+    still.src = sales.poster;
+    still.alt = "";
+    thumb.prepend(still);
+  }
+
+  const paintFrame = function () {
+    if (!thumb || !video) return;
+    // Nothing decoded yet, or watched to the end: the poster is the better picture.
+    if (video.readyState < 2 || video.ended || !video.currentTime) {
+      if (frame) frame.hidden = true;
+      return;
+    }
+    if (!frame) {
+      frame = document.createElement("canvas");
+      frame.width = 640;
+      frame.height = 360;
+      thumb.insertBefore(frame, thumb.querySelector(".sales__play"));
+    }
+    frame.getContext("2d").drawImage(video, 0, 0, frame.width, frame.height);
+    frame.hidden = false;
+  };
+
   let preview = null;
   if (media.salesPreview && media.salesPreview.ready && !calm && !saving) {
     preview = document.createElement("video");
@@ -65,10 +94,11 @@ window.ZH.initSalesVideo = function () {
   } catch (e) {}
 
   let coverPassed = false;
+  let wasClosed = false;
   let contactVisible = false;
 
   const updateCard = function () {
-    if (card) card.hidden = done || !coverPassed || contactVisible;
+    if (card) card.hidden = done || !(coverPassed || wasClosed) || contactVisible;
   };
 
   const finishCard = function () {
@@ -106,7 +136,6 @@ window.ZH.initSalesVideo = function () {
       runPreview(false);
       document.documentElement.classList.add("has-dialog");
       dialog.showModal();
-      finishCard();
       if (video && video.getAttribute("src")) {
         const attempt = video.play();
         if (attempt && attempt.catch) attempt.catch(function () {});
@@ -127,6 +156,9 @@ window.ZH.initSalesVideo = function () {
   dialog.addEventListener("close", function () {
     document.documentElement.classList.remove("has-dialog");
     if (video) video.pause();
+    paintFrame();
+    wasClosed = true;
+    updateCard();
     runPreview(coverPassed === false);
   });
 };

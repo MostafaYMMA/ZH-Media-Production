@@ -133,9 +133,9 @@ their copy, asset prefix and the `<html lang dir>` line:
 ## Sales video
 
 `.sales` (titled cover, under the hero) → `.cinema` (`<dialog>` with the shared `.vplayer` at
-16:9) → `.video-card` (corner card once the cover has scrolled away). `salesVideo.js` +
-`components/sales-video.css`. The card stays away once the video was opened or the card was
-closed (sessionStorage), and never shows over the form. URLs live in `media-config.js`:
+16:9) → `.video-card` (small box, bottom-right in both languages: the video shrinks into it when closed, paused
+on the frame it was left at, and it also shows once the cover has scrolled away). `salesVideo.js` +
+`components/sales-video.css`. The card stays away once it was closed (sessionStorage), and never shows over the form. URLs live in `media-config.js`:
 `salesVideo` (nothing downloads until start is pressed) and the optional silent loop
 `salesPreview`. Both are live;
 the voice notes are still `ready: false`.
@@ -231,7 +231,7 @@ falls back to English. **Adding a runtime string means adding it to both diction
   HTML `<head>`/footer **and** the `@import`s in `main.css`. GitHub Pages caches assets ~10 min
   and mobile browsers hold them much longer, so **bump every `?v=` in lockstep whenever you touch
   CSS or JS** or a redeploy won't reach people — and **both** HTML documents, not just
-  the one you were looking at. Currently `v=42`.
+  the one you were looking at. Currently `v=43`.
 - **Accessibility floor:** keep visible focus (a branded `:focus-visible` volt ring is wired in
   `reset.css`), honor `prefers-reduced-motion` (`reset.css` + animation modules), and keep
   decorative elements `aria-hidden`. **Don't skip heading levels** — the aside/footer labels are
