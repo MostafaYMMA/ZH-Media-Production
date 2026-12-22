@@ -243,7 +243,7 @@ falls back to English. **Adding a runtime string means adding it to both diction
   HTML `<head>`/footer **and** the `@import`s in `main.css`. GitHub Pages caches assets ~10 min
   and mobile browsers hold them much longer, so **bump every `?v=` in lockstep whenever you touch
   CSS or JS** or a redeploy won't reach people — and **both** HTML documents, not just
-  the one you were looking at. Currently `v=45`.
+  the one you were looking at. Currently `v=46`.
 - **Accessibility floor:** keep visible focus (a branded `:focus-visible` volt ring is wired in
   `reset.css`), honor `prefers-reduced-motion` (`reset.css` + animation modules), and keep
   decorative elements `aria-hidden`. **Don't skip heading levels** — the aside/footer labels are
@@ -340,7 +340,10 @@ hero (headline now `<h2>`); the footer carries the one closing CTA.
   built by `projectGrid.js` from `projects.js`: 11 complete pairs, highest "after"
   first; both reels in a pair belong to the same creator, and a reel without a match stays off. Figures row reuses the `.transformation__*` classes, with
   the after count in volt. Layout is a **2-row horizontally scrolling band** (`.project-scroller` >
-  `.project-grid`, `grid-auto-flow: column`), same pattern as `#clients`. **No video playback**.
+  `.project-grid`, `grid-auto-flow: column`), same pattern as `#clients`.
+  `rowGlide.js` + `components/row-glide.css` (`data-row-glide`) show it scrolls, with no text: it glides
+  a column at a time while on screen until the visitor takes over, plus arrows, a position line and an
+  edge fade. **No video playback**.
 - **`#clients`** — "Our clients" roster: a 2-row horizontally-scrolling band of profile cards
   (`.client-card` = circular avatar + name + `@handle`), `components/clients.css`. 18 real client
   cards (`client-01..18.webp`). To change: add/remove `<figure class="client-card">` blocks freely

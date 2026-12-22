@@ -1,0 +1,122 @@
+/* ==========================================================================
+   ROW GLIDE — the line, arrows and edge fade under a sideways-scrolling row.
+   Built and driven by js/modules/rowGlide.js; without it the row keeps its
+   native scrollbar and none of this shows.
+   ========================================================================== */
+
+/* The line replaces the scrollbar. */
+.has-row-glide {
+  scrollbar-width: none;
+}
+
+.has-row-glide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade whichever side still has cards. A mask is not mirrored by `direction`,
+   so the gradient angle is a variable that RTL turns around. */
+.has-row-glide {
+  --fade: clamp(36px, 7vw, 110px);
+  --fade-to: to right;
+  --fade-before: 0px;
+  --fade-after: 0px;
+  -webkit-mask-image: linear-gradient(
+    var(--fade-to),
+    transparent,
+    #000 var(--fade-before),
+    #000 calc(100% - var(--fade-after)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    var(--fade-to),
+    transparent,
+    #000 var(--fade-before),
+    #000 calc(100% - var(--fade-after)),
+    transparent
+  );
+}
+
+html[dir="rtl"] .has-row-glide {
+  --fade-to: to left;
+}
+
+.has-row-glide.has-before {
+  --fade-before: var(--fade);
+}
+
+.has-row-glide.has-after {
+  --fade-after: var(--fade);
+}
+
+.row-glide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-sm);
+}
+
+.row-glide[hidden] {
+  display: none;
+}
+
+.row-glide__line {
+  position: relative;
+  flex: 1;
+  block-size: 4px;
+  margin-inline-end: var(--space-xs);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.row-glide__thumb {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.row-glide__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.row-glide__arrow:focus-visible {
+  border-radius: 50%;
+}
+
+.row-glide__arrow:not([aria-disabled="true"]):hover {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.row-glide__arrow[aria-disabled="true"] {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-dim);
+  cursor: default;
+}
+
+.row-glide__arrow svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+/* One right-pointing icon, turned to face the way each arrow moves. */
+.row-glide__arrow--prev svg,
+html[dir="rtl"] .row-glide__arrow svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .row-glide__arrow--prev svg {
+  transform: none;
+}

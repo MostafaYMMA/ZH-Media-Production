@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", function () {
     window.ZH.renderProjectGrid(fullGrid, window.ZH.projects);
   }
 
+  // Sideways rows that move by themselves; needs the cards in place.
+  if (window.ZH.initRowGlide) window.ZH.initRowGlide();
+
   // Reveal must run after any grid above has been rendered into the DOM
   window.ZH.initScrollReveal();
 

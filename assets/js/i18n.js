@@ -44,6 +44,8 @@ window.ZH = window.ZH || {};
       "work.reelAltViews":
         "A reel we scripted, shot, and edited for a fitness coach — {0} views",
       "work.beforeAlt": "The coach's reel before working with us — {0} views",
+      "row.prev": "Previous cards",
+      "row.next": "More cards",
       "work.before": "Before",
       "work.after": "After",
       "work.views": "views",
@@ -130,6 +132,8 @@ window.ZH = window.ZH || {};
       "work.reelAlt": "ريل من إنتاجنا لكابتن لياقة",
       "work.reelAltViews": "ريل كتبناه وصوّرناه وعملنا مونتاجه لكابتن لياقة — {0} مشاهدة",
       "work.beforeAlt": "ريل الكابتن قبل ما يشتغل معانا — {0} مشاهدة",
+      "row.prev": "الكروت اللي فاتت",
+      "row.next": "الكروت اللي بعدها",
       "work.before": "قبل",
       "work.after": "بعد",
       "work.views": "مشاهدة",
