@@ -4,12 +4,16 @@
 .transformations__lead {
   max-width: 60ch;
   margin-top: var(--space-sm);
+  /* The section's explaining line — same size as every other lead on the page
+     (see --fs-lead). It was inheriting body size and vanishing under the
+     display heading above it. */
+  font-size: var(--fs-lead);
   color: var(--color-text-muted);
 }
 
 .transformation-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
   margin-top: var(--space-xl);
 }
@@ -53,11 +57,14 @@
 .transformation__tag {
   position: absolute;
   top: var(--space-xs);
-  left: var(--space-xs);
+  inset-inline-start: var(--space-xs);
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-sm);
   background: rgba(var(--color-accent-rgb), 0.12);
-  color: var(--color-text-muted);
+  /* Full text colour, not muted: this tag sits on a translucent accent tint
+     over the screenshot, which lifts the effective background enough that
+     muted lands at 4.2:1 — just under the floor. */
+  color: var(--color-text);
   font-family: var(--font-data);
   font-size: var(--fs-small);
   text-transform: uppercase;
@@ -92,11 +99,68 @@
   color: var(--color-accent);
 }
 
+/* How long the jump took — sits right after the delta so the growth line reads
+   "+14.3K in 30 days". Kept in step with the .duration-bar on the same card. */
+.transformation__days {
+  font-family: var(--font-data);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* --- before → after ------------------------------------------------------
+   This is the proof on the card, and at 14px uppercase muted, wrapped onto
+   the same baseline row as the +delta, it was the least visible thing on it.
+   Size alone would not have fixed that — it needed to stop competing for the
+   delta's line and start reading as a jump. So: its own full-width row, both
+   figures in display type at ~2rem, and the colour carrying the story —
+   the old number dim, the arrow volt, the new number full-strength white
+   under a volt rule. You read "dim small number → bright big number" before
+   you read any of the digits. */
 .transformation__range {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  margin-block-start: var(--space-2xs);
+}
+
+.transformation__from,
+.transformation__to {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Where he started: present, but visibly the past. */
+.transformation__from {
+  color: var(--color-text-muted);
+}
+
+.transformation__arrow {
+  font-size: 1.6rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* Where he is now. */
+.transformation__to {
+  color: var(--color-text);
+  padding-block-end: 0.15rem;
+  border-block-end: 2px solid var(--color-accent);
+}
+
+.transformation__unit {
   font-family: var(--font-data);
   font-size: var(--fs-small);
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
@@ -109,11 +173,12 @@
 }
 
 .transformation__who strong {
-  font-size: 1.05rem;
+  font-size: var(--fs-statement);
 }
 
 .transformation__who span {
-  color: var(--color-text-dim);
+  /* Dim is 3.1:1 on the card behind it, under the 4.5:1 floor for text. */
+  color: var(--color-text-muted);
   font-size: var(--fs-small);
 }
 

@@ -14,7 +14,8 @@
   --color-accent-rgb: 198, 255, 58; /* for translucent accent tints */
   --color-border: #1E3859;
   --color-border-strong: #2A4A73; /* hairline that reads on hover / active edges */
-  --color-danger: #FF6B6B; /* form validation errors */
+  --color-danger: #FF6B6B; /* form validation errors, "not for you" marks */
+  --color-danger-rgb: 255, 107, 107; /* for rgba() danger tints */
 
   /* Elevation — soft navy-black shadows give cards real depth instead of flat fills */
   --shadow-sm: 0 2px 8px -4px rgba(4, 12, 24, 0.5);
@@ -35,8 +36,23 @@
   --fs-hero: clamp(3rem, 6.5vw, 6.5rem);
   --fs-h1: clamp(2.5rem, 4.5vw, 4rem);
   --fs-h2: clamp(2rem, 3.4vw, 3rem);
-  --fs-h3: 1.35rem;
-  --fs-body: 1rem;
+  --fs-h3: 1.65rem;
+  /* Body copy carries the argument on this page — the statements in the cards
+     are the thing people actually read and repeat back. It was 1rem, which
+     tested as "good writing you can't really see". Raised twice since. */
+  --fs-body: 1.1875rem;
+  /* The paragraph under a section heading. This is the line that explains what
+     the section is, and at body size it was disappearing under the display
+     type above it, so it gets a deliberate jump rather than a nudge — it is
+     closer to a small heading than to body copy. */
+  --fs-lead: clamp(1.4rem, 1.7vw, 1.75rem);
+  /* The statement lines inside cards: above body, below lead. */
+  --fs-statement: clamp(1.25rem, 1.2vw, 1.4rem);
+  /* Deliberately NOT raised with the rest. This is the UI label scale -- nav
+     links, buttons, eyebrows, form labels -- and the desktop navbar's 980px
+     breakpoint was measured against it (see CLAUDE.md). Growing it would push
+     the nav past that breakpoint. Supporting copy that used to sit here has
+     been moved onto --fs-body instead. */
   --fs-small: 0.875rem;
 
   /* Spacing scale — vertical section rhythm tightened so the page reads dense

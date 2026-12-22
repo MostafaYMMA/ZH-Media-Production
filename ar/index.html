@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZH Personal Branding — محتوى لكباتن اللياقة</title>
+  <meta name="description" content="ZH Personal Branding بتبني البراند الشخصي لكباتن اللياقة — كتابة السكريبت، التصوير، ومونتاج الريلز والفيديوهات القصيرة، على يد فريق طالع من الجيم." />
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- This build lives one directory below the site root, so the data files
+       (projects.js, media-config.js) prefix their root-relative paths with this.
+       The English build at / leaves it unset. -->
+  <script>window.ZH = window.ZH || {}; window.ZH.base = "../";</script>
+  <!-- Two documents, one site: English at /, Arabic at /ar/. -->
+  <link rel="alternate" hreflang="en" href="https://zh-personal-branding.vercel.app/" />
+  <link rel="alternate" hreflang="ar" href="https://zh-personal-branding.vercel.app/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://zh-personal-branding.vercel.app/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Cairo carries the Arabic (base/rtl.css re-points the three font tokens at
+       it); Anton and Barlow stay for the Latin islands — the logo, "ZH", the
+       @handles and the email. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=38" />
+  <!-- All page stylesheets — every section now lives on this one document. -->
+  <link rel="stylesheet" href="../assets/css/pages/home.css?v=38" />
+  <link rel="stylesheet" href="../assets/css/pages/services.css?v=38" />
+  <link rel="stylesheet" href="../assets/css/pages/about.css?v=38" />
+  <link rel="stylesheet" href="../assets/css/pages/work.css?v=38" />
+  <link rel="stylesheet" href="../assets/css/pages/contact.css?v=38" />
+</head>
+<body>
+
+  <a href="#home" class="skip-link">تخطَّ إلى المحتوى</a>
+
+  <header class="navbar">
+    <a href="#home" class="navbar__logo" dir="ltr">ZH&nbsp;Personal&nbsp;Branding</a>
+    <nav class="navbar__links" aria-label="التنقّل الرئيسي">
+      <a href="#home" class="navbar__link" aria-current="page">الرئيسية</a>
+      <a href="#services" class="navbar__link">خدماتنا</a>
+      <a href="#work" class="navbar__link">أعمالنا</a>
+      <a href="#clients" class="navbar__link">عملاءنا</a>
+      <a href="#about" class="navbar__link">من نحن</a>
+      <a href="#contact" class="navbar__link btn btn--outline">تواصل معنا</a>
+      <span class="navbar__indicator" aria-hidden="true"></span>
+    </nav>
+    <button class="navbar__toggle" type="button" aria-label="فتح وإغلاق القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- Deliberately OUTSIDE .navbar__links: the centred desktop link row was
+         measured against navbar.css's 980px breakpoint (see CLAUDE.md), so the
+         switcher takes the bar's third grid column instead of becoming a
+         seventh link. Styled in base/rtl.css alongside the rest of the build. -->
+    <a class="navbar__lang" href="../index.html" hreflang="en" lang="en" dir="ltr">English</a>
+  </header>
+
+  <main>
+
+    <!-- ==================================================================
+         HOME
+         ================================================================== -->
+    <section id="home" class="snap-section">
+      <div class="hero" data-spotlight>
+        <div class="hero__spotlight" aria-hidden="true"></div>
+        <!-- Faded, anonymous gym visuals framing the copy: a coach working with a
+             client, kept low-contrast so no single face is the focus. -->
+        <div class="hero__frame hero__frame--left" aria-hidden="true">
+          <img src="../assets/images/hero-gym-1.png" alt="" width="449" height="298" />
+        </div>
+        <div class="hero__frame hero__frame--right" aria-hidden="true">
+          <img src="../assets/images/hero-gym-2.png" alt="" width="332" height="371" />
+        </div>
+        <div class="hero__inner container">
+          <div class="hero__content">
+            <span class="eyebrow" data-reveal>أنت بنيت الكابتن. إحنا نبني البراند.</span>
+            <h1 class="hero__title" data-reveal>
+              بناء البراند الشخصي<br />
+              <span class="hero__title-accent">لكباتن اللياقة.</span>
+            </h1>
+            <p class="hero__subtitle" data-reveal>
+              سكريبت وتصوير ومونتاج ريلز وشورتس — الفيد كله علينا من الأول للآخر.
+              وعشان إحنا نفسنا طالعين من الجيم، المحتوى بيطلع بصوت كابتن، مش بصوت
+              وكالة إعلانات.
+            </p>
+            <div class="cta-pair cta-pair--center" data-reveal>
+              <div class="hero__actions">
+                <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+                <a href="#work" class="btn btn--outline">شوف أعمالنا</a>
+              </div>
+              <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+            </div>
+          </div>
+
+          <!-- Real figures live in the HTML so they are correct with JS off.
+               counter.js resets each one to 0 itself, only when it is actually
+               going to animate it. -->
+          <div class="hero__stats" data-reveal>
+            <div class="hero__stat">
+              <div class="hero__stat-value" data-count-to="5" data-count-suffix="+">5+</div>
+              <div class="hero__stat-label">سنوات في عالم اللياقة</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-value" data-count-to="20" data-count-suffix="+">20+</div>
+              <div class="hero__stat-label">كابتن صوّرناهم</div>
+            </div>
+            <!-- Two sums, both rounded DOWN so they stay defensible. 19M+ is the
+                 view counts baked into the 20 reels in assets/images/reels/
+                 (~19.27M). +105K is the six Before/After cards further down:
+                 14.3 + 20.2 + 14.2 + 23.2 + 15.9 + 17.5 = 105.3K. If a card is
+                 added or removed, change this with it. -->
+            <div class="hero__stat">
+              <div class="hero__stat-value" data-count-to="19" data-count-suffix="M+">19M+</div>
+              <div class="hero__stat-label">مشاهدة على ريلز صنعناها</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-value hero__stat-value--accent" data-count-to="105" data-count-prefix="+" data-count-suffix="K">+105K</div>
+              <div class="hero__stat-label">متابع زيادة في 6 حسابات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales video. The cover only opens the .cinema dialog at the end of the
+           body; the video itself is not requested until someone presses start.
+           salesVideo.js also draws the optional silent preview over the cover
+           (media-config.js: salesPreview). -->
+      <div class="sales" data-sales>
+        <div class="container sales__inner">
+          <h2 class="sales__title" data-reveal>
+          إزاي تقدر توصل لـ&nbsp;<span class="sales__accent">٥٠ ألف جنيه/شهر</span> من
+          الأونلاين كوتشينج من الـ&nbsp;<bdi>organic content</bdi><span class="sales__bang" aria-hidden="true">&#8252;&#65039;</span>
+          </h2>
+          <button class="sales__cover" type="button" data-cinema-open data-reveal>
+            <span class="sales__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span>
+            <span class="sales__start">شغّل الفيديو</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Service ticker: an athletic scoreboard-style scroll of what we do -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+      <!-- Four repetitions, not two: the track is two identical HALVES and the
+           -50% loop only stays seamless while a half is wider than the ticker,
+           which is full-bleed and grows with the viewport. One pass of the five
+           terms is ~1.6K in English and ~1.4K in Arabic, so it fell short on a
+           wide monitor (and on the Arabic build at 1440) and flashed a gap at the
+           loop point. Two passes per half clears any realistic screen. Keep the
+           two halves identical if a term is ever added. -->
+          <span>كتابة السكريبت</span><span class="ticker__dot">&bull;</span>
+          <span>التصوير</span><span class="ticker__dot">&bull;</span>
+          <span>ريلز وشورتس</span><span class="ticker__dot">&bull;</span>
+          <span>المونتاج</span><span class="ticker__dot">&bull;</span>
+          <span>البراند الشخصي</span><span class="ticker__dot">&bull;</span>
+          <span>كتابة السكريبت</span><span class="ticker__dot">&bull;</span>
+          <span>التصوير</span><span class="ticker__dot">&bull;</span>
+          <span>ريلز وشورتس</span><span class="ticker__dot">&bull;</span>
+          <span>المونتاج</span><span class="ticker__dot">&bull;</span>
+          <span>البراند الشخصي</span><span class="ticker__dot">&bull;</span>
+          <span>كتابة السكريبت</span><span class="ticker__dot">&bull;</span>
+          <span>التصوير</span><span class="ticker__dot">&bull;</span>
+          <span>ريلز وشورتس</span><span class="ticker__dot">&bull;</span>
+          <span>المونتاج</span><span class="ticker__dot">&bull;</span>
+          <span>البراند الشخصي</span><span class="ticker__dot">&bull;</span>
+          <span>كتابة السكريبت</span><span class="ticker__dot">&bull;</span>
+          <span>التصوير</span><span class="ticker__dot">&bull;</span>
+          <span>ريلز وشورتس</span><span class="ticker__dot">&bull;</span>
+          <span>المونتاج</span><span class="ticker__dot">&bull;</span>
+          <span>البراند الشخصي</span><span class="ticker__dot">&bull;</span>
+        </div>
+      </div>
+
+      <!-- Account transformations — real coach profiles, before we started vs. now.
+           Screenshots and follower counts are real. The day counts on the first
+           four are still to be confirmed; the last two carry none until known. -->
+      <div class="section container transformations">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow" data-reveal>تحوُّلات حسابات</span>
+            <h2 data-reveal>نفس الحساب. آلاف المتابعين زيادة.</h2>
+          </div>
+          <div class="section__head-actions" data-reveal>
+            <a href="#contact" class="btn btn--outline">ابدأ الاستثمار</a>
+            <a href="#work" class="btn btn--outline">شوف أعمالنا</a>
+          </div>
+        </div>
+        <p class="transformations__lead" data-reveal>
+          إحنا نكتب ونصوّر ونعمل مونتاج الفيد كله. دي أرقام المتابعين قبل ما نبدأ
+          وبعدها — مفيش بوست ممول ولا متابعين مشتراة.
+        </p>
+        <div class="transformation-grid" data-reveal-group>
+          <figure class="transformation" data-reveal data-glow>
+            <div class="transformation__shots">
+              <div class="transformation__shot">
+                <span class="transformation__tag">قبل</span>
+                <img src="../assets/images/results/transformation-1-before.webp" alt="حساب Mustafa Ashraf على إنستجرام وعليه 54.1K متابع قبل الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+              <!-- TODO: confirm real duration -->
+              <div class="duration-bar" role="img" aria-label="30 يوم بين صورة قبل وصورة بعد">
+                <span class="duration-bar__end">قبل</span>
+                <span class="duration-bar__line" aria-hidden="true"></span>
+                <span class="duration-bar__value">30 يوم</span>
+                <span class="duration-bar__line duration-bar__line--flip" aria-hidden="true"></span>
+                <span class="duration-bar__end">بعد</span>
+              </div>
+              <div class="transformation__shot">
+                <span class="transformation__tag transformation__tag--after">بعد</span>
+                <img src="../assets/images/results/transformation-1-after.webp" alt="حساب Mustafa Ashraf على إنستجرام وعليه 68.4K متابع بعد الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+            </div>
+            <figcaption class="transformation__meta">
+              <div class="transformation__result">
+                <span class="transformation__delta">+14.3K</span>
+                <span class="transformation__days">في 30 يوم</span>
+                <span class="transformation__range">
+                  <span class="transformation__from">54.1K</span>
+                  <!-- &larr;, not &rarr;: this arrow runs from the "before" figure to the
+                       "after" one, and in RTL that is right-to-left. -->
+                  <span class="transformation__arrow" aria-hidden="true">&larr;</span>
+                  <span class="sr-only"> وصل إلى </span>
+                  <span class="transformation__to">68.4K</span>
+                  <span class="transformation__unit">متابع</span>
+                </span>
+              </div>
+              <div class="transformation__who">
+                <strong>Mustafa Ashraf</strong>
+                <span>@mustafa_ashraf_26</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="transformation" data-reveal data-glow>
+            <div class="transformation__shots">
+              <div class="transformation__shot">
+                <span class="transformation__tag">قبل</span>
+                <img src="../assets/images/results/transformation-2-before.webp" alt="حساب Galal Mohamed على إنستجرام وعليه 43.6K متابع قبل الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+              <!-- TODO: confirm real duration -->
+              <div class="duration-bar" role="img" aria-label="60 يوم بين صورة قبل وصورة بعد">
+                <span class="duration-bar__end">قبل</span>
+                <span class="duration-bar__line" aria-hidden="true"></span>
+                <span class="duration-bar__value">60 يوم</span>
+                <span class="duration-bar__line duration-bar__line--flip" aria-hidden="true"></span>
+                <span class="duration-bar__end">بعد</span>
+              </div>
+              <div class="transformation__shot">
+                <span class="transformation__tag transformation__tag--after">بعد</span>
+                <img src="../assets/images/results/transformation-2-after.webp" alt="حساب Galal Mohamed على إنستجرام وعليه 63.8K متابع بعد الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+            </div>
+            <figcaption class="transformation__meta">
+              <div class="transformation__result">
+                <span class="transformation__delta">+20.2K</span>
+                <span class="transformation__days">في 60 يوم</span>
+                <span class="transformation__range">
+                  <span class="transformation__from">43.6K</span>
+                  <!-- &larr;, not &rarr;: this arrow runs from the "before" figure to the
+                       "after" one, and in RTL that is right-to-left. -->
+                  <span class="transformation__arrow" aria-hidden="true">&larr;</span>
+                  <span class="sr-only"> وصل إلى </span>
+                  <span class="transformation__to">63.8K</span>
+                  <span class="transformation__unit">متابع</span>
+                </span>
+              </div>
+              <div class="transformation__who">
+                <strong>Galal Mohamed</strong>
+                <!-- TODO: confirm correct handle — this card says
+                     @galalmohamed99, the #clients roster says @galalmohamed95.
+                     Both left exactly as they were; not guessed. -->
+                <span>@galalmohamed99</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="transformation" data-reveal data-glow>
+            <div class="transformation__shots">
+              <div class="transformation__shot">
+                <span class="transformation__tag">قبل</span>
+                <img src="../assets/images/results/transformation-3-before.webp" alt="حساب Mohamed Abd El-Shafy على إنستجرام وعليه 2,948 متابع قبل الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+              <!-- TODO: confirm real duration -->
+              <div class="duration-bar" role="img" aria-label="40 يوم بين صورة قبل وصورة بعد">
+                <span class="duration-bar__end">قبل</span>
+                <span class="duration-bar__line" aria-hidden="true"></span>
+                <span class="duration-bar__value">40 يوم</span>
+                <span class="duration-bar__line duration-bar__line--flip" aria-hidden="true"></span>
+                <span class="duration-bar__end">بعد</span>
+              </div>
+              <div class="transformation__shot">
+                <span class="transformation__tag transformation__tag--after">بعد</span>
+                <img src="../assets/images/results/transformation-3-after.webp" alt="حساب Mohamed Abd El-Shafy على إنستجرام وعليه 17.1K متابع بعد الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+            </div>
+            <figcaption class="transformation__meta">
+              <div class="transformation__result">
+                <span class="transformation__delta">+14.2K</span>
+                <span class="transformation__days">في 40 يوم</span>
+                <span class="transformation__range">
+                  <span class="transformation__from">2,948</span>
+                  <!-- &larr;, not &rarr;: this arrow runs from the "before" figure to the
+                       "after" one, and in RTL that is right-to-left. -->
+                  <span class="transformation__arrow" aria-hidden="true">&larr;</span>
+                  <span class="sr-only"> وصل إلى </span>
+                  <span class="transformation__to">17.1K</span>
+                  <span class="transformation__unit">متابع</span>
+                </span>
+              </div>
+              <div class="transformation__who">
+                <strong>Mohamed Abd El-Shafy</strong>
+                <span>@moh.abdelshafy</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="transformation" data-reveal data-glow>
+            <div class="transformation__shots">
+              <div class="transformation__shot">
+                <span class="transformation__tag">قبل</span>
+                <img src="../assets/images/results/transformation-4-before.webp" alt="حساب Mohamed Badr على إنستجرام وعليه 9,194 متابع قبل الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+              <!-- TODO: confirm real duration -->
+              <div class="duration-bar" role="img" aria-label="60 يوم بين صورة قبل وصورة بعد">
+                <span class="duration-bar__end">قبل</span>
+                <span class="duration-bar__line" aria-hidden="true"></span>
+                <span class="duration-bar__value">60 يوم</span>
+                <span class="duration-bar__line duration-bar__line--flip" aria-hidden="true"></span>
+                <span class="duration-bar__end">بعد</span>
+              </div>
+              <div class="transformation__shot">
+                <span class="transformation__tag transformation__tag--after">بعد</span>
+                <img src="../assets/images/results/transformation-4-after.webp" alt="حساب Mohamed Badr على إنستجرام وعليه 32.4K متابع بعد الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+            </div>
+            <figcaption class="transformation__meta">
+              <div class="transformation__result">
+                <span class="transformation__delta">+23.2K</span>
+                <span class="transformation__days">في 60 يوم</span>
+                <span class="transformation__range">
+                  <span class="transformation__from">9,194</span>
+                  <!-- &larr;, not &rarr;: this arrow runs from the "before" figure to the
+                       "after" one, and in RTL that is right-to-left. -->
+                  <span class="transformation__arrow" aria-hidden="true">&larr;</span>
+                  <span class="sr-only"> وصل إلى </span>
+                  <span class="transformation__to">32.4K</span>
+                  <span class="transformation__unit">متابع</span>
+                </span>
+              </div>
+              <div class="transformation__who">
+                <strong>Mohamed Badr</strong>
+                <span>@coach.butcher</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="transformation" data-reveal data-glow>
+            <div class="transformation__shots">
+              <div class="transformation__shot">
+                <span class="transformation__tag">قبل</span>
+                <img src="../assets/images/results/transformation-5-before.webp" alt="حساب Katy على إنستجرام وعليه 2,034 متابع قبل الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+              <!-- TODO: add the duration-bar (copy it from a card above) once known -->
+              <div class="transformation__shot">
+                <span class="transformation__tag transformation__tag--after">بعد</span>
+                <img src="../assets/images/results/transformation-5-after.webp" alt="حساب Katy على إنستجرام وعليه 17.9K متابع بعد الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+            </div>
+            <figcaption class="transformation__meta">
+              <div class="transformation__result">
+                <span class="transformation__delta">+15.9K</span>
+                <span class="transformation__range">
+                  <span class="transformation__from">2,034</span>
+                  <!-- &larr;, not &rarr;: this arrow runs from the "before" figure to the
+                       "after" one, and in RTL that is right-to-left. -->
+                  <span class="transformation__arrow" aria-hidden="true">&larr;</span>
+                  <span class="sr-only"> وصل إلى </span>
+                  <span class="transformation__to">17.9K</span>
+                  <span class="transformation__unit">متابع</span>
+                </span>
+              </div>
+              <div class="transformation__who">
+                <strong>Katy</strong>
+                <span>@itskaty___</span>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="transformation" data-reveal data-glow>
+            <div class="transformation__shots">
+              <div class="transformation__shot">
+                <span class="transformation__tag">قبل</span>
+                <img src="../assets/images/results/transformation-6-before.webp" alt="حساب Ahmed Ehab على إنستجرام وعليه 2,848 متابع قبل الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+              <!-- TODO: add the duration-bar (copy it from a card above) once known -->
+              <div class="transformation__shot">
+                <span class="transformation__tag transformation__tag--after">بعد</span>
+                <img src="../assets/images/results/transformation-6-after.webp" alt="حساب Ahmed Ehab على إنستجرام وعليه 20.3K متابع بعد الشغل مع ZH Personal Branding" loading="lazy" width="1200" height="540" />
+              </div>
+            </div>
+            <figcaption class="transformation__meta">
+              <div class="transformation__result">
+                <span class="transformation__delta">+17.5K</span>
+                <span class="transformation__range">
+                  <span class="transformation__from">2,848</span>
+                  <!-- &larr;, not &rarr;: this arrow runs from the "before" figure to the
+                       "after" one, and in RTL that is right-to-left. -->
+                  <span class="transformation__arrow" aria-hidden="true">&larr;</span>
+                  <span class="sr-only"> وصل إلى </span>
+                  <span class="transformation__to">20.3K</span>
+                  <span class="transformation__unit">متابع</span>
+                </span>
+              </div>
+              <div class="transformation__who">
+                <strong>Ahmed Ehab</strong>
+                <span>@a.ehab_1</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="section-cta cta-pair cta-pair--center" data-reveal>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SERVICES
+         ================================================================== -->
+    <section id="services" class="snap-section">
+      <!-- HOW WE WORK TOGETHER
+           The old three-stage pipeline, opened out into the full nine steps a
+           coach actually goes through. The three stages' copy is not gone: it
+           now lives in steps 04 (Ideas & scripts), 05 (Shoot day) and 06
+           (Editing). Clarity first — the animation is decoration over a list
+           that reads perfectly with no JS and under reduced motion. -->
+      <div class="section container journey">
+        <div class="journey__head">
+          <span class="eyebrow" data-reveal>إزاي بنشتغل مع بعض</span>
+          <h2 data-reveal>كل ريل، من أوله لآخره</h2>
+          <p class="journey__lead" data-reveal>كل المطلوب منك إنك تحضر وتدرّب — وإحنا نشيل الباقي، من الورقة البيضا لحد الريل المنشور.</p>
+        </div>
+
+        <!-- TODO: owner to confirm step wording with client -->
+        <ol class="journey__steps">
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">01</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-3.4A8.4 8.4 0 1 1 21 11.5z" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">أنت تتواصل معنا</h3>
+                  <span class="journey-step__who">أنت</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">كلّمنا على واتساب أو من خلال الفورم. بنرد عليك في خلال يوم عمل واحد.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">02</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">مكالمة تعرُّف</h3>
+                  <span class="journey-step__who">إحنا وأنت</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">مكالمة قصيرة عن تدريبك وجمهورك وأهدافك. ونختار الباكدج المناسبة: 12 أو 24 ريل في الشهر.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">03</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="4.5" />
+                    <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">نتعرّف على براندك</h3>
+                  <span class="journey-step__who">إحنا</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">إزاي بتدرّب، مين بتدرّب، وعايز تتعرف بإيه — عشان كل ريل يطلع بصوتك.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">04</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 20h4l10.5-10.5a2.121 2.121 0 0 0-3-3L5 17v3z" />
+                    <path d="M13.5 6.5l3 3" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">أفكار وسكريبتات</h3>
+                  <span class="journey-step__who">إحنا نكتب وأنت توافق</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">نحوّل خبرتك لهوكس وسكريبتات مبنية توقّف السكرول — خلاص مفيش بصّة في نوتة فاضية. وأنت توافق أو تطلب تعديل قبل أي تصوير.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">05</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 7l-7 5 7 5V7z" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">يوم التصوير</h3>
+                  <span class="journey-step__who">أنت تحضر وإحنا نوجّه</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">بنصوّرك في جيمك بالمعدات والتوجيه اللي يخلّيك تبان الخبير اللي أنت هو. جلسة واحدة تغطّي أسابيع محتوى. بره منطقتنا؟ بنوجّه تصوير عن بعد على مكالمة.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">06</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 8l2-4h4l-2 4" />
+                    <path d="M8 8l2-4h4l-2 4" />
+                    <path d="M14 8l2-4h4l-2 4" />
+                    <rect x="2" y="8" width="20" height="12" rx="1" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">المونتاج</h3>
+                  <span class="journey-step__who">إحنا</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">كل ريل بيتقطّع، بيتعمله سَبْتايتل، وبيتظبط إيقاعه للفيد، والصوت متظبط لريلز وتيك توك وشورتس.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">07</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 0 1 15.3-6.4L21 8" />
+                    <path d="M21 3v5h-5" />
+                    <path d="M21 12a9 9 0 0 1-15.3 6.4L3 16" />
+                    <path d="M3 21v-5h5" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">مراجعتك</h3>
+                  <span class="journey-step__who">أنت تراجع وإحنا نعدّل</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">عايز تغيّر حاجة؟ القَطْع، السَبْتايتل، أو الإيقاع: بنعدّل لحد ما تكون مرتاح تحطّ اسمك عليه.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">08</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5" />
+                    <path d="M5.5 11.5L12 5l6.5 6.5" />
+                    <path d="M4 21h16" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">جاهز للنشر</h3>
+                  <span class="journey-step__who">أنت</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">ريلزك بتتسلّم جاهزة للنشر على إنستجرام وتيك توك ويوتيوب شورتس.</p>
+            </div>
+          </li>
+
+          <li class="journey-step" data-journey-step>
+            <span class="journey-step__marker" aria-hidden="true"><span class="journey-step__num">09</span></span>
+            <div class="journey-step__card" data-glow>
+              <div class="journey-step__head">
+                <span class="journey-step__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M3 10h18" />
+                    <path d="M8 3v4M16 3v4" />
+                  </svg>
+                </span>
+                <span class="journey-step__headings">
+                  <h3 class="journey-step__title">الشهر الجاي</h3>
+                  <span class="journey-step__who">إحنا وأنت</span>
+                </span>
+              </div>
+              <p class="journey-step__desc">أفكار جديدة، تصوير جديد، والفيد ماشي. شهر بشهر، من غير عقد طويل.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="journey-summary" data-reveal-group>
+          <div class="journey-summary__col" data-reveal>
+            <h3 class="journey-summary__title">اللي عليك</h3>
+            <ul class="journey-summary__list">
+              <li>تحضر وتدرّب قدام الكاميرا</li>
+              <li>توافق على السكريبتات</li>
+              <li>تنشر ريلزك</li>
+            </ul>
+          </div>
+          <!-- The lead column: this is the whole offer, and since the old
+               "what we do" cards were removed it is now the one place the
+               pipeline is spelled out. Sized and coloured to match. -->
+          <div class="journey-summary__col journey-summary__col--lead journey-summary__col--accent" data-reveal>
+            <h3 class="journey-summary__title">اللي علينا</h3>
+            <ul class="journey-summary__list">
+              <li>نكتب كل سكريبت، مبني على تدريبك</li>
+              <li>نصوّرك في الجيم، بالمعدات والتوجيه</li>
+              <li>نقطّع ونعمل سَبْتايتل ونظبّط إيقاع كل ريل للفيد</li>
+              <li>نظبّط الصوت لريلز وتيك توك وشورتس</li>
+              <li>نعدّل لحد ما تكون مرتاح تحطّ اسمك عليه</li>
+              <li>نعملها تاني الشهر الجاي، من غير ما تجري ورانا</li>
+            </ul>
+          </div>
+          <div class="journey-summary__col" data-reveal>
+            <h3 class="journey-summary__title">اللي بتاخده</h3>
+            <ul class="journey-summary__list">
+              <li>12 أو 24 ريل جاهزة كل شهر، جاهزة للنشر</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="journey__cta cta-pair cta-pair--center" data-reveal>
+          <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+          <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+        </div>
+      </div>
+
+      <!-- Who is this investment for? — the qualifier. Six statements a coach
+           should recognise himself in, then a quieter block naming who this
+           isn't for, so the call is pre-filtered rather than pitched to. -->
+      <div class="section container investment-for">
+        <div class="investment-for__head">
+          <span class="eyebrow" data-reveal>ليك؟</span>
+          <h2 data-reveal>الاستثمار ده لمين؟</h2>
+        </div>
+
+        <ul class="fit-grid" data-reveal-group>
+          <li class="fit-card" data-reveal data-glow>
+            <span class="fit-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5.2 5.2L20 7" />
+              </svg>
+            </span>
+            <p>عايز الـDMs تتملى ناس بتسأل على التدريب — مش أنت اللي بتجري وراهم.</p>
+          </li>
+          <li class="fit-card" data-reveal data-glow>
+            <span class="fit-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5.2 5.2L20 7" />
+              </svg>
+            </span>
+            <p>تفضّل تظبّط برنامج عميل على إنك تظبّط كابشن.</p>
+          </li>
+          <li class="fit-card" data-reveal data-glow>
+            <span class="fit-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5.2 5.2L20 7" />
+              </svg>
+            </span>
+            <p>زهقت وأنت بتتفرج على كباتن أقل منك بيكبروا أكتر منك.</p>
+          </li>
+          <li class="fit-card" data-reveal data-glow>
+            <span class="fit-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5.2 5.2L20 7" />
+              </svg>
+            </span>
+            <p>عايز محتواك يجيبلك عملاء وأنت واقف على أرض الجيم.</p>
+          </li>
+          <li class="fit-card" data-reveal data-glow>
+            <span class="fit-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5.2 5.2L20 7" />
+              </svg>
+            </span>
+            <p>عايز ترفع أسعارك — ويكون عندك الجمهور اللي يخلّي ده منطقي.</p>
+          </li>
+          <li class="fit-card" data-reveal data-glow>
+            <span class="fit-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5.2 5.2L20 7" />
+              </svg>
+            </span>
+            <p>عايز تكون الكابتن اللي الناس تفكر فيه الأول في مجالك، مش حساب تاني بينشر مرة في الشهر.</p>
+          </li>
+        </ul>
+
+        <div class="not-for" data-reveal>
+          <h3 class="not-for__title">مش ليك لو&hellip;</h3>
+        </div>
+
+        <ul class="fit-grid fit-grid--no" data-reveal-group>
+          <li class="fit-card fit-card--no" data-reveal data-glow>
+            <span class="fit-card__icon fit-card__icon--no" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </span>
+            <p>عايز نتيجة بين يوم وليلة من غير ما تكون موجود بانتظام.</p>
+          </li>
+          <li class="fit-card fit-card--no" data-reveal data-glow>
+            <span class="fit-card__icon fit-card__icon--no" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </span>
+            <p>مش مستعد تقف قدام الكاميرا.</p>
+          </li>
+          <li class="fit-card fit-card--no" data-reveal data-glow>
+            <span class="fit-card__icon fit-card__icon--no" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </span>
+            <p>عايز متابعين مشتراة أو أرقام وهمية.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section-cta cta-pair cta-pair--center" data-reveal>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         WORK
+         ================================================================== -->
+    <section id="work" class="snap-section">
+      <div class="work-hero page-hero container">
+        <div class="page-hero__grid">
+          <div class="page-hero__head">
+            <span class="eyebrow" data-reveal>قبل وبعد</span>
+            <h2 data-reveal>نفس الكابتن. أرقام تانية.</h2>
+          </div>
+          <div class="page-hero__lead" data-reveal>
+            <p>ريل للكابتن من قبل ما نبدأ، جنب ريل كتبناه وصوّرناه وعملنا مونتاجه له. أعلى عشر ريلز مشاهدةً عندنا — اسحب عشان تشوفهم كلهم.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container work-grid">
+        <!-- Before / After pairs, built by projectGrid.js from data/projects.js.
+             Two rows, scrolls sideways; "before" stills are placeholders for now. -->
+        <div class="project-scroller" data-reveal>
+          <div class="project-grid" data-project-grid="all"></div>
+        </div>
+      </div>
+
+      <div class="section-cta cta-pair cta-pair--center" data-reveal>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CLIENT FEEDBACK — "Hear it from our coaches"
+
+         Every quote below is the literal placeholder "Testimonial coming
+         soon". That is deliberate: the photos, names and handles are real
+         clients, so an invented quote attached to one of them could go live
+         as a real endorsement by accident. The placeholder cannot.
+         Voice notes are wired to media-config.js keys; until the files
+         land, each player renders its own "coming soon" state.
+         ================================================================== -->
+    <section id="feedback" class="snap-section">
+      <div class="section container feedback">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow" data-reveal>رأي العملاء</span>
+            <h2 data-reveal>اسمعها من كباتننا.</h2>
+          </div>
+        </div>
+
+        <div class="feedback__grid">
+          <!-- Voice notes, stacked like a chat thread -->
+          <div class="voicenotes" data-reveal-group>
+            <!-- TODO: real testimonial -->
+            <figure class="voicenote" data-voicenote data-media-key="voiceNote1" data-label="Mustafa Ashraf" data-reveal>
+              <div class="voicenote__bubble">
+                <img class="voicenote__avatar" src="../assets/images/clients/client-04.webp" alt="" loading="lazy" width="256" height="256" />
+                <span class="voicenote__wave" data-wave aria-hidden="true"><i style="--h:.30"></i><i style="--h:.52"></i><i style="--h:.74"></i><i style="--h:.42"></i><i style="--h:.88"></i><i style="--h:.61"></i><i style="--h:.35"></i><i style="--h:.70"></i><i style="--h:.95"></i><i style="--h:.48"></i><i style="--h:.26"></i><i style="--h:.58"></i><i style="--h:.82"></i><i style="--h:.44"></i><i style="--h:.66"></i><i style="--h:.90"></i><i style="--h:.38"></i><i style="--h:.55"></i><i style="--h:.72"></i><i style="--h:.31"></i><i style="--h:.63"></i><i style="--h:.85"></i><i style="--h:.47"></i><i style="--h:.28"></i><i style="--h:.56"></i><i style="--h:.34"></i></span>
+                <audio preload="metadata" controls data-audio></audio>
+              </div>
+              <figcaption class="voicenote__meta">
+                <span class="voicenote__name">Mustafa Ashraf</span>
+                <span class="voicenote__handle">@mustafa_ashraf_26</span>
+                <p class="voicenote__quote">الشهادة قريبًا.</p>
+              </figcaption>
+            </figure>
+
+            <!-- TODO: real testimonial -->
+            <figure class="voicenote" data-voicenote data-media-key="voiceNote2" data-label="Mohamed Badr" data-reveal>
+              <div class="voicenote__bubble">
+                <img class="voicenote__avatar" src="../assets/images/clients/client-02.webp" alt="" loading="lazy" width="256" height="256" />
+                <span class="voicenote__wave" data-wave aria-hidden="true"><i style="--h:.62"></i><i style="--h:.38"></i><i style="--h:.84"></i><i style="--h:.55"></i><i style="--h:.29"></i><i style="--h:.71"></i><i style="--h:.93"></i><i style="--h:.46"></i><i style="--h:.33"></i><i style="--h:.68"></i><i style="--h:.87"></i><i style="--h:.51"></i><i style="--h:.27"></i><i style="--h:.60"></i><i style="--h:.79"></i><i style="--h:.41"></i><i style="--h:.92"></i><i style="--h:.64"></i><i style="--h:.36"></i><i style="--h:.57"></i><i style="--h:.75"></i><i style="--h:.43"></i><i style="--h:.66"></i><i style="--h:.32"></i><i style="--h:.49"></i><i style="--h:.25"></i></span>
+                <audio preload="metadata" controls data-audio></audio>
+              </div>
+              <figcaption class="voicenote__meta">
+                <span class="voicenote__name">Mohamed Badr</span>
+                <span class="voicenote__handle">@coach.butcher</span>
+                <p class="voicenote__quote">الشهادة قريبًا.</p>
+              </figcaption>
+            </figure>
+
+            <!-- TODO: real testimonial -->
+            <figure class="voicenote" data-voicenote data-media-key="voiceNote3" data-label="Galal Mohamed" data-reveal>
+              <div class="voicenote__bubble">
+                <img class="voicenote__avatar" src="../assets/images/clients/client-16.webp" alt="" loading="lazy" width="256" height="256" />
+                <span class="voicenote__wave" data-wave aria-hidden="true"><i style="--h:.45"></i><i style="--h:.72"></i><i style="--h:.31"></i><i style="--h:.89"></i><i style="--h:.58"></i><i style="--h:.40"></i><i style="--h:.66"></i><i style="--h:.27"></i><i style="--h:.81"></i><i style="--h:.53"></i><i style="--h:.94"></i><i style="--h:.37"></i><i style="--h:.62"></i><i style="--h:.48"></i><i style="--h:.76"></i><i style="--h:.34"></i><i style="--h:.59"></i><i style="--h:.86"></i><i style="--h:.42"></i><i style="--h:.69"></i><i style="--h:.28"></i><i style="--h:.54"></i><i style="--h:.78"></i><i style="--h:.39"></i><i style="--h:.61"></i><i style="--h:.30"></i></span>
+                <audio preload="metadata" controls data-audio></audio>
+              </div>
+              <figcaption class="voicenote__meta">
+                <span class="voicenote__name">Galal Mohamed</span>
+                <!-- TODO: confirm correct handle — the Before/After card above
+                     says @galalmohamed99, the client roster says
+                     @galalmohamed95. Left as-is in both places; not guessed. -->
+                <span class="voicenote__handle">@galalmohamed95</span>
+                <p class="voicenote__quote">الشهادة قريبًا.</p>
+              </figcaption>
+            </figure>
+
+            <!-- TODO: real testimonial -->
+            <figure class="voicenote" data-voicenote data-media-key="voiceNote4" data-label="Mohamed Abd El-Shafy" data-reveal>
+              <div class="voicenote__bubble">
+                <img class="voicenote__avatar" src="../assets/images/clients/client-09.webp" alt="" loading="lazy" width="256" height="256" />
+                <span class="voicenote__wave" data-wave aria-hidden="true"><i style="--h:.36"></i><i style="--h:.64"></i><i style="--h:.91"></i><i style="--h:.47"></i><i style="--h:.25"></i><i style="--h:.73"></i><i style="--h:.56"></i><i style="--h:.83"></i><i style="--h:.32"></i><i style="--h:.60"></i><i style="--h:.44"></i><i style="--h:.88"></i><i style="--h:.51"></i><i style="--h:.29"></i><i style="--h:.70"></i><i style="--h:.96"></i><i style="--h:.40"></i><i style="--h:.67"></i><i style="--h:.35"></i><i style="--h:.58"></i><i style="--h:.80"></i><i style="--h:.46"></i><i style="--h:.26"></i><i style="--h:.63"></i><i style="--h:.42"></i><i style="--h:.33"></i></span>
+                <audio preload="metadata" controls data-audio></audio>
+              </div>
+              <figcaption class="voicenote__meta">
+                <span class="voicenote__name">Mohamed Abd El-Shafy</span>
+                <span class="voicenote__handle">@moh.abdelshafy</span>
+                <p class="voicenote__quote">الشهادة قريبًا.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+
+        <div class="feedback__cta cta-pair cta-pair--center" data-reveal>
+          <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+          <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         OUR CLIENTS
+         Profile cards only — avatar + name + @handle, no full screenshots.
+         Avatars in assets/images/clients/ were cropped from the profile
+         screenshots in assets/images/_originals/clients/ (git-ignored).
+         Two-row band; scrolls horizontally when the roster outgrows the width.
+         ================================================================== -->
+    <section id="clients" class="snap-section">
+      <div class="section container clients">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow" data-reveal>عملاؤنا</span>
+            <h2 data-reveal>حسابات بنشتغل عليها كل يوم.</h2>
+          </div>
+          <a href="#contact" class="btn btn--outline" data-reveal>كن واحد منهم</a>
+        </div>
+        <p class="clients__lead" data-reveal>
+          حسابات التدريب اللي محتواها — السكريبت والتصوير والمونتاج — بيمرّ من عندنا
+          كل أسبوع. اسحب لتشوف القائمة كاملة.
+        </p>
+        <div class="clients-scroller" data-reveal>
+          <div class="clients-grid">
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-04.webp" alt="Mustafa Ashraf" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Mustafa Ashraf</figcaption>
+              <span class="client-card__handle">@mustafa_ashraf_26</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-06.webp" alt="Mira Reda" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Mira</figcaption>
+              <span class="client-card__handle">@mirareda</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-02.webp" alt="Mohamed Badr" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Mohamed Badr</figcaption>
+              <span class="client-card__handle">@coach.butcher</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-16.webp" alt="Galal Mohamed" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Galal Mohamed</figcaption>
+              <!-- TODO: confirm correct handle — the Before/After card says
+                   @galalmohamed99, this one says @galalmohamed95. -->
+              <span class="client-card__handle">@galalmohamed95</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-08.webp" alt="Muhammed Saad" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Muhammed Saad</figcaption>
+              <span class="client-card__handle">@__memmes</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-03.webp" alt="Mohanad Hesham" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Mohanad Hesham</figcaption>
+              <span class="client-card__handle">@mohanad_elmaghraby</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-01.webp" alt="Amr Moharram" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Amr Moharram</figcaption>
+              <span class="client-card__handle">@coach_amrmoharram</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-09.webp" alt="Mohamed Abd El-Shafy" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Mohamed Abd El-Shafy</figcaption>
+              <span class="client-card__handle">@moh.abdelshafy</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-11.webp" alt="Kareem Mahmoud" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Kareem Mahmoud</figcaption>
+              <span class="client-card__handle">@kariiim.mahmoud</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-15.webp" alt="Gehad Fahmy" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Gehad Fahmy</figcaption>
+              <span class="client-card__handle">@gehadd_fahmy</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-05.webp" alt="Katy" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Katy</figcaption>
+              <span class="client-card__handle">@itskaty___</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-13.webp" alt="Noura Alaa" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Noura Alaa</figcaption>
+              <span class="client-card__handle">@nouraalaa10</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-17.webp" alt="Sakr Pro Coaching" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Sakr Pro Coaching</figcaption>
+              <span class="client-card__handle">@sakr_procoaching</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-18.webp" alt="Omar Nasr" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Omar Nasr</figcaption>
+              <span class="client-card__handle">@omarnasrbaker</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-10.webp" alt="Karim Maghraby" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Karim Maghraby</figcaption>
+              <span class="client-card__handle">@karimmaghraby</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-14.webp" alt="Dr. Ziad Tharwat" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Dr. Ziad Tharwat</figcaption>
+              <span class="client-card__handle">@dr_ziadtharwat</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-07.webp" alt="Rohaim Moustafa" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Rohaim Moustafa</figcaption>
+              <span class="client-card__handle">@rohaim_moustafa</span>
+            </figure>
+            <figure class="client-card" data-glow>
+              <img class="client-card__avatar" src="../assets/images/clients/client-12.webp" alt="Mostafa Sharaf" loading="lazy" width="256" height="256" />
+              <figcaption class="client-card__name">Mostafa Sharaf</figcaption>
+              <span class="client-card__handle">@c.mostafa_sharaf</span>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-cta cta-pair cta-pair--center" data-reveal>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ABOUT
+         ================================================================== -->
+    <section id="about" class="snap-section">
+      <div class="about-hero page-hero container">
+        <div class="page-hero__grid">
+          <div class="page-hero__head">
+            <span class="eyebrow" data-reveal>من نحن</span>
+            <h2 data-reveal>إحنا طالعين من الجيم، مش من وكالة إعلانات.</h2>
+          </div>
+          <div class="page-hero__lead" data-reveal>
+            <p>
+              ZH Personal Branding موجودة لنوع واحد من العملاء: كباتن اللياقة. قضينا سنين
+              في عالم اللياقة قبل ما نشيل كاميرا، فمش محتاجين حد يشرحلنا يعني إيه
+              progressive overload — إحنا أصلاً بنتكلم لغتك، وده باين في كل ريل نكتبه
+              ونصوّره ونعمل مونتاجه.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="about-stats" data-reveal-group>
+          <div class="about-stat" data-reveal>
+            <span class="about-stat__value">5+</span>
+            <span class="about-stat__label">سنوات في عالم اللياقة</span>
+          </div>
+          <div class="about-stat" data-reveal>
+            <span class="about-stat__value">20+</span>
+            <span class="about-stat__label">كابتن صوّرناهم</span>
+          </div>
+          <div class="about-stat" data-reveal>
+            <span class="about-stat__value">100%</span>
+            <span class="about-stat__label">تنفيذ كامل، من السكريبت للنشر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Founder. Portrait is a placeholder monogram — replace .founder__portrait
+           with a real photo, and swap the name/copy below, when you're ready. -->
+      <div class="section container founder">
+        <div class="founder__grid">
+          <div class="founder__portrait" data-reveal aria-hidden="true">
+            <span class="founder__monogram">ZH</span>
+          </div>
+          <div class="founder__body" data-reveal>
+            <span class="eyebrow">المؤسِّس</span>
+            <h2>سنين تحت البار، وبعدها ورا الكاميرا.</h2>
+            <p>
+              قبل الاستوديو ده، قضيت سنين في عالم اللياقة — تدريب ومنافسات، وعِشت نفس
+              الجَري اللي عملاؤنا فيه دلوقتي. وشُفت نفس الحكاية بتتكرر: الكباتن اللي
+              بيكسبوا أونلاين مش أحسن مدربين، هما اللي بيظهروا بانتظام. وتقريبًا مفيش
+              فيهم حد عنده وقت يكتب ويصوّر ويعمل مونتاج فوق قائمة عملاء كاملة.
+            </p>
+            <p>
+              فبنيت الاستوديو اللي كنت بتمنى يكون موجود — فريق بيتكلم لغة اللياقة أصلاً،
+              بياخد خط المحتوى كله من على دراعك، ويخلّيك تبان الخبير اللي أنت هو فعلاً.
+            </p>
+            <p class="founder__sign">— زياد حازم، المؤسِّس</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow" data-reveal>إزاي بنشتغل</span>
+            <h2 data-reveal>ليه الكباتن بيثقوا فينا</h2>
+          </div>
+        </div>
+        <div class="about-values" data-reveal-group>
+          <div class="about-value" data-reveal data-glow>
+            <h3>بنتكلم لغة اللياقة</h3>
+            <p>محتواك بيطلع بصوت كابتن فاهم شغله — مش إعلان عام كتبه حد عمره ما درّب عميل.</p>
+          </div>
+          <div class="about-value" data-reveal data-glow>
+            <h3>تنفيذ كامل من عندنا</h3>
+            <p>السكريبت والتصوير والمونتاج — الحكاية كلها مرفوعة من على دراعك. أنت تحضر، تدرّب قدام الكاميرا، وتاخد ريلز جاهزة للنشر.</p>
+          </div>
+          <div class="about-value" data-reveal data-glow>
+            <h3>مبني للفيد</h3>
+            <p>كل ريل معمول عشان يشتغل — هوكس توقّف السكرول وإيقاع مظبوط على طريقة الناس الحقيقية في مشاهدة الفيديوهات القصيرة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-cta cta-pair cta-pair--center" data-reveal>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FAQ
+         Was nested inside #services; it now sits after About to match the
+         page order. Its own id so nothing here depends on #services, which
+         has moved above #work. Not in the nav (deliberately).
+         ================================================================== -->
+    <section id="faq" class="snap-section">
+      <div class="section container faq">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow" data-reveal>أسئلة شائعة</span>
+            <h2 data-reveal>الأسئلة الأكثر تكرارًا</h2>
+          </div>
+        </div>
+        <p class="faq__lead" data-reveal>
+          قبل ما تسأل — إزاي الشغل ماشي بالظبط، بإجابات مباشرة.
+        </p>
+        <!-- Native <details>: collapsed by default, opens on click / Enter /
+             Space with no script, and the <h3> keeps the heading outline. -->
+        <div class="faq__list" data-reveal-group>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">إيه اللي بيحصل بعد ما أحجز مكالمة؟</h3></summary>
+            <p class="faq__a">بنعمل مكالمة قصيرة نتعرف فيها على تدريبك وجمهورك وأهدافك. ولو الشغل مناسب، بنخطّط أول شهر محتوى ونحدد يوم التصوير — غالبًا في نفس الأسبوع.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">هل لازم أسافر عشان أصوّر؟</h3></summary>
+            <p class="faq__a">لأ. إحنا بنصوّر في جيمك. ولو أنت بره منطقتنا، بنعمل تصوير عن بعد ونوجّهك على المكالمة — وكتير من الكباتن بيصوّروا شهر كامل في جلسة واحدة.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">كم ريل، وفي كم وقت؟</h3></summary>
+            <p class="faq__a">12 أو 24 ريل جاهزة في الشهر، حسب الباكدج. وأول نسخ المونتاج بتوصل عادةً في خلال أيام من التصوير — بسَبْتايتل وجاهزة للنشر.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">لو عايز أعدّل في المونتاج؟</h3></summary>
+            <p class="faq__a">كل ريل فيه تعديلات. بنظبّط القَطْع أو السَبْتايتل أو الإيقاع لحد ما يطلع حاجة تكون مرتاح تحطّ اسمك عليها.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">هل أنا مربوط بعقد طويل؟</h3></summary>
+            <p class="faq__a">بنشتغل شهر بشهر. والخطة إن النتيجة هي اللي تخلّيك معانا — مش الورق.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">الاستثمار كام؟</h3></summary>
+            <p class="faq__a">استثمارك بيتحدّد على أساس الباكدج وتفاصيل التصوير، فبنقوله لك في المكالمة بعد ما نعرف احتياجك. احجز مكالمة وإحنا نمشي معاك خطوة بخطوة.</p>
+          </details>
+          <details class="faq__item" data-reveal>
+            <summary><h3 class="faq__q">هل بتنشروا الريلز بالنيابة عني؟</h3></summary>
+            <p class="faq__a">إحنا بنتولّى السكريبت والتصوير والمونتاج، وبنسلّم كل ريل جاهز للنشر. وأنت اللي تنشره على حساباتك، فصفحتك تفضل ملكك بالكامل.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="section-cta cta-pair cta-pair--center" data-reveal>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         INVESTMENT PLANS
+         The package cards, also lifted out of #services so they land after
+         the FAQ, per the page order. Not in the nav (deliberately).
+         ================================================================== -->
+    <section id="investment" class="snap-section">
+      <div class="section container packages">
+        <div class="packages__head">
+          <span class="eyebrow eyebrow--lg" data-reveal>الاستثمار</span>
+          <h2 data-reveal>اختار استثمارك الشهري</h2>
+          <p class="packages-note text-muted" data-reveal>
+            الباكدجين الاتنين تنفيذ كامل من عندنا — السكريبت والتصوير والمونتاج كلهم داخلين.
+            السؤال الوحيد هو عايز تنشر قد إيه.
+          </p>
+        </div>
+        <div class="pricing-grid" data-reveal-group>
+          <div class="pricing-card" data-reveal data-glow>
+            <span class="pricing-card__label">البداية</span>
+            <div class="pricing-card__count">12<span>ريل</span></div>
+            <p class="text-muted">وجود ثابت ومنتظم — 3 ريلز في الأسبوع تبني زخم وتخلّيك موجود على الفيد.</p>
+            <ul class="pricing-card__features">
+              <li>12 ريل تنفيذ كامل / شهر</li>
+              <li>كتابة سكريبت لكل ريل</li>
+              <li>جلسة تصوير داخلة</li>
+              <li>مونتاج وسَبْتايتل وجاهزة للنشر</li>
+            </ul>
+            <a href="#contact" class="btn btn--outline">احجز مكالمة</a>
+            <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+          </div>
+          <div class="pricing-card pricing-card--featured" data-reveal data-glow>
+            <span class="pricing-card__badge">اختيار أغلب الكباتن</span>
+            <span class="pricing-card__label">التوسّع</span>
+            <div class="pricing-card__count">24<span>ريل</span></div>
+            <p class="text-muted">ضِعف الإنتاج للكباتن الداخلين بكل قوتهم — كمية تكفي فعلاً تحرّك الخوارزمية.</p>
+            <ul class="pricing-card__features">
+              <li>24 ريل تنفيذ كامل / شهر</li>
+              <li>كتابة سكريبت لكل ريل</li>
+              <li>جلسات تصوير بأولوية</li>
+              <li>مونتاج وسَبْتايتل وجاهزة للنشر</li>
+              <li>تسليم أسرع</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+            <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+          </div>
+        </div>
+        <p class="packages__cost" data-reveal>
+          كل شهر بتأجّل فيه هو شهر من غير محتوى — والكباتن اللي بتنافسهم
+          بينزلوا فيه عادي.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CONTACT
+         ================================================================== -->
+    <section id="contact" class="snap-section">
+      <div class="contact-hero page-hero container">
+        <div class="page-hero__grid">
+          <div class="page-hero__head">
+            <span class="eyebrow" data-reveal>احجز مكالمة</span>
+            <h2 data-reveal>خلّينا نتولّى محتواك.</h2>
+          </div>
+          <div class="page-hero__lead" data-reveal>
+            <p>كلّمنا عن تدريبك وعن المكان اللي عايز توصله — عادةً بنرد في خلال يوم عمل واحد.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container contact-layout">
+        <!--
+          No server backend: on a valid submit, contactForm.js opens a WhatsApp
+          (wa.me) link with the normalised details pre-filled. Set the studio
+          number in WHATSAPP_NUMBER at the top of that module. To move to a real
+          endpoint later, POST the module's `data` object and drop data-unwired.
+        -->
+        <form class="contact-form" data-unwired novalidate data-reveal>
+          <!-- Four steps. contactForm.js shows one at a time under a progress bar
+               with Back / Continue, and the last tap on an all-choice step moves
+               on by itself. Without JS the steps simply stack. -->
+          <fieldset class="form-step" data-step>
+            <legend class="form-step__title">عنك</legend>
+            <div class="form-field">
+              <label for="name">الاسم</label>
+              <input type="text" id="name" name="name" placeholder="اسمك" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="phone">رقم الموبايل</label>
+              <!-- type="tel" + inputmode bring up the phone keypad on mobile; dir="ltr"
+                   keeps a number typed with a leading + from being reordered. -->
+              <input type="tel" id="phone" name="phone" placeholder="+20 10 1234 5678"
+                     inputmode="tel" autocomplete="tel" dir="ltr" required />
+            </div>
+            <div class="form-field">
+              <label for="handle">حساب إنستجرام أو تيك توك</label>
+              <input type="text" id="handle" name="handle" placeholder="@yourcoaching" dir="ltr" />
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step>
+            <legend class="form-step__title">تدريبك</legend>
+            <fieldset class="form-field form-field--group" data-required>
+              <legend>بتدرّب إزاي؟</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="coaching" value="online" /><span>أونلاين</span></label>
+                <label class="choice"><input type="radio" name="coaching" value="in-person" /><span>حضوري</span></label>
+                <label class="choice"><input type="radio" name="coaching" value="both" /><span>الاتنين</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="form-field form-field--group" data-required>
+              <legend>عايز تبدأ إمتى؟</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="start" value="now" /><span>فورًا</span></label>
+                <label class="choice"><input type="radio" name="start" value="30-days" /><span>خلال 30 يوم</span></label>
+                <label class="choice"><input type="radio" name="start" value="later" /><span>الشهر الجاي أو بعده</span></label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <!-- Investment bands were given by the studio. They filter leads; they are
+               not package prices, which stay off the site (house rule). -->
+          <fieldset class="form-step" data-step>
+            <legend class="form-step__title">الخطة</legend>
+            <fieldset class="form-field form-field--group" data-required>
+              <legend>أي باكدج مناسبة؟</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="package" value="12-reels" /><span>12 ريل / شهر</span></label>
+                <label class="choice"><input type="radio" name="package" value="24-reels" /><span>24 ريل / شهر</span></label>
+                <label class="choice"><input type="radio" name="package" value="unsure" /><span>لسه مش متأكد</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="form-field form-field--group" data-required>
+              <legend>مستعد تستثمر كام في الشهر؟</legend>
+              <div class="choice-grid choice-grid--stack">
+                <label class="choice"><input type="radio" name="budget" value="7-10" /><span>من 7,000 لـ 10,000 جنيه</span></label>
+                <label class="choice"><input type="radio" name="budget" value="10-15" /><span>من 10,000 لـ 15,000 جنيه</span></label>
+                <label class="choice"><input type="radio" name="budget" value="15-20" /><span>من 15,000 لـ 20,000 جنيه</span></label>
+                <label class="choice"><input type="radio" name="budget" value="20+" /><span>أكتر من 20,000 جنيه</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="form-field form-field--group" data-required>
+              <legend>في حد تاني مشارك في القرار ده؟</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="decision" value="solo" /><span>أنا لوحدي</span></label>
+                <label class="choice"><input type="radio" name="decision" value="partner" /><span>أنا وشريك أو مدير</span></label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="form-step" data-step>
+            <legend class="form-step__title">المكالمة</legend>
+            <fieldset class="form-field form-field--group">
+              <legend>الوقت المفضّل للمكالمة</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="timeslot" value="" checked /><span>أي وقت مناسب</span></label>
+                <label class="choice"><input type="radio" name="timeslot" value="9-12" /><span>الصباح — من 9 لـ 12</span></label>
+                <label class="choice"><input type="radio" name="timeslot" value="12-15" /><span>بعد الظهر — من 12 لـ 3</span></label>
+                <label class="choice"><input type="radio" name="timeslot" value="15-18" /><span>العصر — من 3 لـ 6</span></label>
+                <label class="choice"><input type="radio" name="timeslot" value="18-21" /><span>المسا — من 6 لـ 9</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="form-field form-field--group">
+              <legend>الأيام المفضّلة</legend>
+              <p class="form-hint text-muted">اختار أي يوم مناسب — وإحنا نحاول نحجز في واحد منهم.</p>
+              <div class="checkbox-grid">
+                <label class="checkbox"><input type="checkbox" name="days" value="sat" /> السبت</label>
+                <label class="checkbox"><input type="checkbox" name="days" value="sun" /> الأحد</label>
+                <label class="checkbox"><input type="checkbox" name="days" value="mon" /> الاثنين</label>
+                <label class="checkbox"><input type="checkbox" name="days" value="tue" /> الثلاثاء</label>
+                <label class="checkbox"><input type="checkbox" name="days" value="wed" /> الأربعاء</label>
+                <label class="checkbox"><input type="checkbox" name="days" value="thu" /> الخميس</label>
+                <label class="checkbox"><input type="checkbox" name="days" value="fri" /> الجمعة</label>
+              </div>
+            </fieldset>
+            <div class="form-field">
+              <label for="message">في حاجة تانية حابب نعرفها؟ <span class="form-optional">(اختياري)</span></label>
+              <textarea id="message" name="message" placeholder="مين بتدرّب، بتنشر إيه دلوقتي، وعايز توصل لفين..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-nav" data-form-nav>
+            <button type="submit" class="btn btn--primary">احجز مكالمة</button>
+          </div>
+          <p class="cta-note" data-last-only>ابدأ تستثمر في بيزنسك.</p>
+          <p class="form-note text-muted" data-last-only>
+            لما تدوس "احجز مكالمة" هيفتح واتساب وبياناتك جاهزة للإرسال. مفيش واتساب؟
+            ابعت إيميل على <a href="mailto:hello@zhpersonalbranding.com" dir="ltr">hello@zhpersonalbranding.com</a>.
+          </p>
+        </form>
+
+        <aside class="contact-info" data-reveal>
+          <div class="contact-info__block contact-next">
+            <h3>اللي بيحصل بعد كده</h3>
+            <ol class="contact-steps">
+              <li><span aria-hidden="true">1</span> بنرد عليك في خلال يوم عمل واحد.</li>
+              <li><span aria-hidden="true">2</span> مكالمة سريعة نرسم فيها خط محتواك وأهدافك.</li>
+              <li><span aria-hidden="true">3</span> بنحدّد أول تصوير — غالبًا في نفس الأسبوع.</li>
+            </ol>
+          </div>
+          <div class="contact-info__block">
+            <h3>البريد الإلكتروني</h3>
+            <p><a href="mailto:hello@zhpersonalbranding.com" dir="ltr">hello@zhpersonalbranding.com</a></p>
+          </div>
+          <div class="contact-info__block">
+            <h3>الاستوديو</h3>
+            <p>القاهرة، مصر — متاحين لمشاريع عن بعد وتصوير في الموقع في أي مكان.</p>
+          </div>
+          <div class="contact-info__block">
+            <h3>تابعنا</h3>
+            <!-- TODO: add real Instagram URL -->
+            <p><a href="#">Instagram</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__cta">
+        <h2>خلّينا نبني براند تدريبك.</h2>
+        <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+        <p class="cta-note">ابدأ تستثمر في بيزنسك.</p>
+      </div>
+      <div class="footer__brand">
+        <span class="footer__brand-mark" aria-hidden="true" dir="ltr">ZH</span>
+        <span class="footer__brand-name" dir="ltr">ZH Personal Branding</span>
+        <span class="footer__brand-tag">بناء البراند الشخصي لكباتن اللياقة</span>
+      </div>
+      <div class="footer__columns">
+        <div class="footer__column">
+          <h3>تواصل معنا</h3>
+          <a href="mailto:hello@zhpersonalbranding.com" dir="ltr">hello@zhpersonalbranding.com</a>
+          <p class="footer__location text-muted">القاهرة، مصر &mdash; عن بعد وفي الموقع</p>
+          <div class="footer__socials">
+            <!-- TODO: add real Instagram URL -->
+            <a href="#" class="icon-interactive" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4.5" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <!-- Static year is the fallback: main.js overwrites [data-current-year]
+           with the real one, but with JS off the span rendered empty before. -->
+      <!-- The notice is one Latin run; without dir="ltr" bidi reorders the year
+           and the brand name against each other. -->
+      <span><span dir="ltr">&copy; <span data-current-year>2026</span> ZH Personal Branding.</span> جميع الحقوق محفوظة.</span>
+      <span>مصنوع باهتمام، إطار ورا إطار.</span>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile CTA (< 768px). Hidden by default in CSS and only ever
+       revealed by stickyCta.js, so it can't strand a bar on a no-JS page. -->
+  <div class="sticky-cta" data-sticky-cta>
+    <p class="cta-note sticky-cta__note">ابدأ تستثمر في بيزنسك</p>
+    <a href="#contact" class="btn btn--primary">احجز مكالمة</a>
+  </div>
+
+  <!-- Sales video, opened over a faded page. Closes with the X, Escape, or a
+       click outside. -->
+  <dialog class="cinema" data-cinema aria-label="إزاي توصل لـ ٥٠ ألف جنيه في الشهر من الأونلاين كوتشينج">
+    <button class="round-close cinema__close" type="button" data-cinema-close aria-label="اقفل الفيديو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="vplayer cinema__player" data-vplayer data-media-key="salesVideo" data-label="إزاي توصل لـ ٥٠ ألف جنيه في الشهر من الأونلاين كوتشينج">
+      <div class="vplayer__frame">
+        <video class="vplayer__video" preload="none" playsinline controls></video>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Corner card: a second chance at the video for anyone who scrolled past it.
+       Stays hidden without JS; once closed it stays closed for the visit. -->
+  <aside class="video-card" data-video-card aria-label="إزاي توصل لـ ٥٠ ألف جنيه في الشهر من الأونلاين كوتشينج" hidden>
+    <button class="round-close video-card__close" type="button" data-card-close aria-label="اقفل الكارت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="video-card__cover" type="button" data-cinema-open>
+      <span class="sales__play video-card__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span>
+      <span class="video-card__title">إزاي توصل لـ <span class="sales__accent">٥٠ ألف جنيه/شهر</span>؟</span>
+    </button>
+  </aside>
+
+  <!-- First visit only: pick a language. Identical in both documents, since a
+       visitor can land on either. languageGate.js opens it and remembers. -->
+  <dialog class="lang-gate" data-lang-gate aria-labelledby="lang-gate-title">
+    <h2 class="lang-gate__title" id="lang-gate-title">
+      <span lang="en" dir="ltr">Choose your language</span>
+      <span lang="ar" dir="rtl">اختار اللغة</span>
+    </h2>
+    <div class="lang-gate__choices">
+      <a class="btn btn--primary" href="../index.html" data-lang="en" lang="en" dir="ltr">English</a>
+      <a class="btn btn--outline" href="index.html" data-lang="ar" lang="ar" dir="rtl">العربية</a>
+    </div>
+  </dialog>
+
+  <!-- Must come first: the data files and every module read their strings
+       from it, and it picks its dictionary off <html lang>. -->
+  <script src="../assets/js/i18n.js?v=38"></script>
+  <script src="../assets/js/data/projects.js?v=38"></script>
+  <script src="../assets/js/media-config.js?v=38"></script>
+  <script src="../assets/js/modules/projectGrid.js?v=38"></script>
+  <script src="../assets/js/modules/navbar.js?v=38"></script>
+  <script src="../assets/js/modules/navIndicator.js?v=38"></script>
+  <script src="../assets/js/modules/sectionNav.js?v=38"></script>
+  <script src="../assets/js/modules/scrollReveal.js?v=38"></script>
+  <script src="../assets/js/modules/counter.js?v=38"></script>
+  <script src="../assets/js/modules/journey.js?v=38"></script>
+  <script src="../assets/js/modules/pointer.js?v=38"></script>
+  <script src="../assets/js/modules/mediaPlayer.js?v=38"></script>
+  <script src="../assets/js/modules/salesVideo.js?v=38"></script>
+  <script src="../assets/js/modules/languageGate.js?v=38"></script>
+  <script src="../assets/js/modules/stickyCta.js?v=38"></script>
+  <script src="../assets/js/modules/contactForm.js?v=38"></script>
+  <script src="../assets/js/main.js?v=38"></script>
+</body>
+</html>

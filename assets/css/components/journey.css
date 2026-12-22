@@ -1,0 +1,459 @@
+/* ==========================================================================
+   HOW WE WORK TOGETHER — the nine-step path, with a line that fills and steps
+   that light up as you scroll.
+
+   READABILITY IS THE CONTRACT HERE. Everything below is decoration over an
+   ordered list that already reads correctly:
+     - the LIT state is the DEFAULT. Only `.js .journey-step:not(.is-lit)` is
+       dimmed, so with JS off every step is fully lit, exactly as intended.
+     - journey.js lights all steps immediately under prefers-reduced-motion,
+       and the transitions here are killed by the global reduced-motion rule
+       in reset.css anyway.
+   The line is not one long fill bar — it is one segment per step, so the whole
+   effect runs on IntersectionObserver with no scroll handler.
+
+   Logical properties throughout, for the planned Arabic RTL build.
+   ========================================================================== */
+
+.journey__head {
+  max-inline-size: 52rem;
+  margin-block-end: var(--space-2xl);
+}
+
+/* This heading is where a coach actually works out what he is buying, so it
+   is sized above every other section heading on the page rather than level
+   with them. */
+.journey__head h2 {
+  font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+  line-height: 0.95;
+}
+
+.journey__lead {
+  margin-block-start: var(--space-md);
+  font-size: var(--fs-lead);
+  color: var(--color-text);
+}
+
+.journey__steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Drives the oversized ghost numeral on each card — see
+     .journey-step__card::before. Counting in CSS keeps the number in one
+     place: the marker's <span> stays the only copy in the markup. */
+  counter-reset: journey-step;
+}
+
+/* --------------------------------------------------------------------------
+   One step = a marker column (number + the line segment below it) and a card
+   -------------------------------------------------------------------------- */
+.journey-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-md);
+  counter-increment: journey-step;
+}
+
+.journey-step__marker {
+  grid-column: 1;
+  /* Stretch to the step's full height so the segment below the number reaches
+     the next step's number with no gap. */
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.journey-step__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--color-accent-ink);
+  transition: color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-out);
+}
+
+/* The connecting segment. Each step owns the piece of line beneath it, which
+   is what lets the whole path "fill" from IntersectionObserver alone. */
+.journey-step__marker::after {
+  content: "";
+  flex: 1 1 auto;
+  inline-size: 2px;
+  min-block-size: var(--space-lg);
+  background: var(--color-accent);
+  transition: background var(--duration-slow) var(--ease-out);
+}
+
+.journey-step:last-child .journey-step__marker::after {
+  /* Nothing to connect to. */
+  display: none;
+}
+
+/* The site already uses oversized, bled-in step numerals (.why__item-num,
+   .workflow-item__num). These cards had none, which is most of why they read
+   as empty boxes: a short paragraph floating in a wide card. The numeral
+   fills the dead space without adding anything to read. */
+.journey-step__card {
+  position: relative;
+  overflow: hidden;
+  grid-column: 2;
+  margin-block-end: var(--space-lg);
+  padding: var(--space-lg);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface), var(--color-surface);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(var(--color-accent-rgb), 0.12),
+    0 18px 50px -30px rgba(var(--color-accent-rgb), 0.45);
+  transition: border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.journey-step__card::before {
+  content: counter(journey-step, decimal-leading-zero);
+  position: absolute;
+  /* Sits on the side the copy is NOT on, so it fills the empty half of the
+     card rather than crowding the text. Copy is start-aligned by default, so
+     the numeral goes to the end edge; the desktop zigzag flips both. */
+  inset-block-end: -0.3em;
+  inset-inline-end: -0.04em;
+  font-family: var(--font-display);
+  font-size: 9rem;
+  line-height: 1;
+  color: rgba(var(--color-accent-rgb), 0.1);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The icon was a bare 34px glyph floating above the title with the copy
+   capped well short of the card's width, which is what made these read as
+   mostly-empty boxes. It is now a filled disc sitting on the same line as the
+   title, so the card opens on a solid header row instead of whitespace. */
+.journey-step__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 50%;
+  background: rgba(var(--color-accent-rgb), 0.12);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+  color: var(--color-accent);
+  transition: color var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.journey-step__icon svg {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+/* Icon + title + who-pill as one header row. */
+.journey-step__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-md);
+  padding-block-end: var(--space-md);
+  border-block-end: 1px solid rgba(var(--color-accent-rgb), 0.18);
+}
+
+.journey-step__headings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  min-inline-size: 0;
+}
+
+/* Per the brief: 20px minimum on mobile, 24px on desktop. */
+.journey-step__title {
+  font-size: 1.35rem;
+  margin-block-end: var(--space-xs);
+}
+
+/* Who carries this step. A quiet pill, never louder than the title. */
+.journey-step__who {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--color-accent-rgb), 0.45);
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  transition: color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+/* Full-strength text, not a grey aside — a coach has to be able to read
+   exactly what he gets and what he has to do. */
+.journey-step__desc {
+  position: relative;
+  margin-block-start: var(--space-sm);
+  font-size: var(--fs-statement);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Lit / unlit.
+
+   The lit values live on the BASE rules above, so a page with no JS renders
+   every step in its finished, fully-lit state — which is the contract in the
+   brief. Only the rules below dim a step, and every one of them is behind
+   `.js`, so they can only apply where journey.js is actually running and will
+   light the step as it is scrolled to. When journey.js adds .is-lit the
+   :not(.is-lit) selector stops matching and the lit base shows through,
+   transitioned by the declarations already on the base rules.
+   -------------------------------------------------------------------------- */
+.js .journey-step:not(.is-lit) .journey-step__num {
+  /* --color-text-dim here is the numeral ON the page background, which comes
+     out at 3.6:1 -- under the 4.5:1 floor, and Lighthouse fails it. The muted
+     token reads at 6.7:1 on the same background. The step still reads as "not
+     reached yet" from the dim border and the hollow fill, which is what
+     actually carries that state; the numeral itself has to stay legible. */
+  color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg);
+}
+
+.js .journey-step:not(.is-lit) .journey-step__icon {
+  color: var(--color-text-muted);
+  background: transparent;
+  border-color: var(--color-border-strong);
+}
+
+.js .journey-step:not(.is-lit) .journey-step__head {
+  border-block-end-color: var(--color-border);
+}
+
+.js .journey-step:not(.is-lit) .journey-step__card::before {
+  color: rgba(255, 255, 255, 0.05);
+}
+
+.js .journey-step:not(.is-lit) .journey-step__marker::after {
+  background: var(--color-border-strong);
+}
+
+.js .journey-step:not(.is-lit) .journey-step__card {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.js .journey-step:not(.is-lit) .journey-step__who {
+  color: var(--color-text-muted);
+  border-color: var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Desktop: centred line, cards alternating left and right
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .journey-step {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: var(--space-xl);
+  }
+
+  /* Both children are pinned to row 1 explicitly. Without grid-row the card
+     on an odd step -- which sits in column 1 but comes AFTER the marker in DOM
+     order -- cannot be auto-placed back into row 1, because sparse placement
+     never moves backwards. It landed in row 2 instead, so the step was two
+     rows tall and the marker stretched only across the first: the connecting
+     line stopped ~290px short and the path broke next to every left-hand
+     card. Even steps hid the bug, because column 3 is forwards. */
+  .journey-step__marker {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Odd steps sit before the line, even steps after it. */
+  .journey-step__card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .journey-step:nth-child(even) .journey-step__card {
+    grid-column: 3;
+  }
+
+  /* The card on the starting side reads better flush to the line, which means
+     its header row runs the other way too — icon on the outside, headings
+     hard against the line. */
+  .journey-step:nth-child(odd) .journey-step__card {
+    text-align: end;
+  }
+
+  .journey-step:nth-child(odd) .journey-step__head {
+    flex-direction: row-reverse;
+  }
+
+  .journey-step:nth-child(odd) .journey-step__headings {
+    align-items: flex-end;
+  }
+
+  .journey-step:nth-child(odd) .journey-step__card::before {
+    inset-inline-end: auto;
+    inset-inline-start: -0.04em;
+  }
+
+  .journey-step__title {
+    font-size: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Summary — what you do / what we do / what you get
+   -------------------------------------------------------------------------- */
+.journey-summary {
+  display: grid;
+  /* "What we do" is the offer — it carries the whole pipeline now that the
+     separate "what we do" cards are gone. So it takes a column of its own,
+     full height, while "what you do" and "what you get" stack beside it: the
+     two small things asked of the coach next to the one big thing we do. */
+  grid-template-columns: 1fr 1.9fr;
+  grid-template-areas:
+    "you we"
+    "get we";
+  gap: var(--space-lg);
+  margin-block-start: var(--space-2xl);
+}
+
+.journey-summary__col:nth-child(1) {
+  grid-area: you;
+}
+
+.journey-summary__col--lead {
+  grid-area: we;
+}
+
+.journey-summary__col:nth-child(3) {
+  grid-area: get;
+}
+
+.journey-summary__col {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface), var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* The column to land on. */
+.journey-summary__col--accent {
+  background: var(--gradient-surface), var(--color-surface-2);
+  border-color: rgba(var(--color-accent-rgb), 0.4);
+}
+
+/* Bigger type and a volt edge, so "what we do" reads as the main event next
+   to the two supporting columns rather than one of three equal lists. */
+.journey-summary__col--lead {
+  padding: var(--space-xl);
+  border-color: rgba(var(--color-accent-rgb), 0.55);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(var(--color-accent-rgb), 0.14),
+    0 22px 60px -34px rgba(var(--color-accent-rgb), 0.5);
+}
+
+.journey-summary__col--lead .journey-summary__title {
+  font-size: 1.75rem;
+}
+
+.journey-summary__col--lead .journey-summary__list {
+  gap: var(--space-sm);
+}
+
+.journey-summary__col--lead .journey-summary__list li {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+/* Centred over the rule, with the list below left-aligned — the heading is a
+   label for the column, the list is something you read down. */
+.journey-summary__title {
+  font-size: 1.45rem;
+  text-align: center;
+  color: var(--color-accent);
+  margin-block-end: var(--space-md);
+  padding-block-end: var(--space-sm);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.journey-summary__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.journey-summary__list li {
+  position: relative;
+  padding-inline-start: var(--space-md);
+  font-size: var(--fs-statement);
+  color: var(--color-text);
+}
+
+.journey-summary__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.62em;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.journey__cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-xl);
+}
+
+@media (max-width: 900px) {
+  .journey-summary {
+    grid-template-columns: 1fr;
+    /* The areas have to be redefined, not just the columns: leaving the
+       two-column template in place keeps forcing a second column here and the
+       "what we do" card runs off the side of a 360px screen. Same order as the
+       DOM, so the visual order never disagrees with the reading order. */
+    grid-template-areas:
+      "you"
+      "we"
+      "get";
+    gap: var(--space-md);
+  }
+
+  .journey-summary__col--lead {
+    /* Stacked, the extra padding only costs line length on a phone. Deliberately
+       no `order` reshuffle: that would put the visual order out of step with the
+       reading order for anyone on a keyboard or a screen reader. */
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 560px) {
+  .journey-step {
+    column-gap: var(--space-sm);
+  }
+
+  .journey-step__num {
+    inline-size: 38px;
+    block-size: 38px;
+    font-size: 0.95rem;
+  }
+
+  .journey-step__card {
+    padding: var(--space-md);
+  }
+}

@@ -19,7 +19,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (window.ZH.initCounters) window.ZH.initCounters();
 
+  // "How we work together": lights each step, and its segment of the line,
+  // as it reaches the middle of the screen.
+  if (window.ZH.initJourney) window.ZH.initJourney();
+
   if (window.ZH.initPointerFX) window.ZH.initPointerFX();
+
+  // Sales video and voice notes. Resolves each player's
+  // data-media-key against window.ZH.media (assets/js/media-config.js), then
+  // replaces the native controls with the custom UI.
+  if (window.ZH.initMediaPlayers) window.ZH.initMediaPlayers();
+
+  // Cover -> cinema dialog, plus the corner card.
+  if (window.ZH.initSalesVideo) window.ZH.initSalesVideo();
+
+  // "Choose your language" on the first visit.
+  if (window.ZH.initLanguageGate) window.ZH.initLanguageGate();
+
+  // Fixed "Book a call" bar on phones, between the hero and the contact form.
+  if (window.ZH.initStickyCta) window.ZH.initStickyCta();
 
   const yearEl = document.querySelector("[data-current-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

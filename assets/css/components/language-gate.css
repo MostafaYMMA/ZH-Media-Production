@@ -1,0 +1,54 @@
+/* ==========================================================================
+   LANGUAGE GATE — "Choose your language", first visit only.
+   A native <dialog>: focus trap, Escape and the faded backdrop come with it.
+   Opened by js/modules/languageGate.js.
+   ========================================================================== */
+.lang-gate {
+  margin: auto;
+  inline-size: min(92vw, 30rem);
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface), var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.lang-gate::backdrop {
+  background: rgba(4, 12, 24, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.lang-gate__title {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: var(--fs-h3);
+}
+
+.lang-gate__choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
+}
+
+.lang-gate__choices .btn {
+  justify-content: center;
+  padding-inline: var(--space-sm);
+}
+
+/* Each language is set in its own face whichever document this is. */
+.lang-gate [lang="ar"],
+html[dir="rtl"] .lang-gate [lang="ar"] {
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+html[dir="rtl"] .lang-gate__title [lang="en"] {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}

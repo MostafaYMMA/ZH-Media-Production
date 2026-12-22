@@ -1,0 +1,234 @@
+/* ==========================================================================
+   VOICE NOTE — audio testimonials, presented as cards that match the
+   "How we work together" steps: same surface, radius, shadow and volt edge,
+   so the whole page reads as one system rather than a chat window dropped
+   into it. The WhatsApp shape survives inside the card, as the player strip.
+
+   They are laid out two across on desktop and fill the section's full width,
+   with the last one spanning both columns so the block always ends square
+   instead of leaving a hole.
+
+   Built by js/modules/mediaPlayer.js (play button + clock), which also toggles
+   .is-played on each waveform bar as audio advances and promotes the waveform
+   to a real keyboard slider. Without JS the markup degrades to the avatar, the
+   decorative waveform, and a native <audio>.
+
+   Logical properties throughout, for the planned Arabic RTL build.
+   ========================================================================== */
+
+.voicenotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 900px) {
+  .voicenotes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- the card ------------------------------------------------------------ */
+.voicenote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.35);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface), var(--color-surface);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(var(--color-accent-rgb), 0.12),
+    0 18px 50px -30px rgba(var(--color-accent-rgb), 0.45);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.voicenote.is-playing {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(var(--color-accent-rgb), 0.25),
+    0 22px 60px -30px rgba(var(--color-accent-rgb), 0.6);
+}
+
+/* A note with nothing behind it yet should not advertise itself. */
+.voicenote.is-missing {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- the player strip inside the card ------------------------------------ */
+.voicenote__bubble {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  /* Chat-bubble silhouette: one corner pulled in, the rest fully round. */
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  border: 1px solid var(--color-border);
+  /* Deeper than the card it sits on, so the strip reads as the thing you
+     press rather than more card. */
+  background: var(--color-bg);
+}
+
+.voicenote.is-missing .voicenote__bubble {
+  border-style: dashed;
+}
+
+.voicenote__avatar {
+  flex: none;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border-strong);
+}
+
+/* --- play / pause -------------------------------------------------------- */
+.voicenote__play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.voicenote__play:hover {
+  background: var(--color-accent-hover);
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voicenote__play:hover {
+    transform: none;
+  }
+}
+
+.voicenote__play svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* The play triangle needs an optical nudge inside a circle; the pause bars
+   (two rects, already symmetrical) do not. */
+.voicenote:not(.is-playing) .voicenote__play svg {
+  margin-inline-start: 2px;
+}
+
+/* --- waveform ------------------------------------------------------------
+   Bars are literal <i> elements in the HTML, each carrying its own height as
+   --h (0–1), so every note has its own shape and none of it depends on JS to
+   exist. mediaPlayer.js only adds .is-played as the playhead passes, and
+   promotes the strip to role="slider" so it can be scrubbed from a keyboard. */
+.voicenote__wave {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 34px;
+  cursor: pointer;
+}
+
+.voicenote__wave i {
+  flex: 1 1 auto;
+  min-inline-size: 2px;
+  /* Floor the very quiet bars so the strip never breaks into gaps. */
+  block-size: max(4px, calc(var(--h, 0.5) * 100%));
+  border-radius: 999px;
+  background: var(--color-text-dim);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.voicenote__wave i.is-played {
+  background: var(--color-accent);
+}
+
+.voicenote__time {
+  flex: none;
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* Native <audio> is the no-JS fallback. Once mediaPlayer.js has built the
+   custom UI (.is-enhanced) the native element is hidden but still the thing
+   actually playing. */
+.voicenote__bubble audio {
+  inline-size: 100%;
+  margin-block-start: var(--space-xs);
+}
+
+.voicenote.is-enhanced .voicenote__bubble audio,
+.voicenote.is-missing .voicenote__bubble audio {
+  display: none;
+}
+
+.voicenote__missing {
+  flex: 1 1 auto;
+  font-family: var(--font-data);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* --- who said it --------------------------------------------------------- */
+/* Plain block flow, deliberately not flex-wrap: the quote caps its measure at
+   60ch, and under flex that smaller hypothetical size lets it ride up onto the
+   name's line whenever the name is short. A block <p> after two inline spans
+   always starts its own line. */
+.voicenote__meta {
+  /* The card supplies the padding now, so the byline lines up with the card's
+     edge rather than being indented twice. */
+  margin-block-start: auto;
+}
+
+.voicenote__name {
+  font-family: var(--font-data);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.voicenote__handle {
+  margin-inline-start: var(--space-xs);
+  font-size: var(--fs-small);
+  /* Dim is 3.1:1 on the card — quiet enough, but not legible enough. */
+  color: var(--color-text-muted);
+}
+
+.voicenote__quote {
+  margin: 0;
+  margin-block-start: var(--space-2xs);
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+  max-inline-size: 60ch;
+}
+
+@media (max-width: 560px) {
+  .voicenote {
+    padding: var(--space-md);
+  }
+
+  .voicenote__bubble {
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+  }
+
+  /* On a phone the avatar, button, waveform and clock together are too much
+     for the width — the avatar drops out and the byline underneath carries
+     who it is. */
+  .voicenote__avatar {
+    display: none;
+  }
+}

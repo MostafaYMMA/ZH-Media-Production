@@ -1,0 +1,285 @@
+/* ==========================================================================
+   SALES VIDEO — the titled cover under the hero, the cinema dialog it opens,
+   and the corner card that follows up once the cover has scrolled away.
+   Behaviour lives in js/modules/salesVideo.js; the player inside the dialog is
+   the shared .vplayer (video-player.css), re-shaped to 16:9.
+   ========================================================================== */
+
+.sales {
+  position: relative;
+  background: var(--color-bg-deep);
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.sales__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.sales__title {
+  max-width: 24ch;
+  text-align: center;
+  font-size: var(--fs-h1);
+  line-height: 1.08;
+}
+
+/* Kept on one line: "50K EGP/month" is the hook and must not break. */
+.sales__accent {
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.sales__bang {
+  margin-inline-start: 0.2em;
+}
+
+/* --- cover ---------------------------------------------------------------- */
+.sales__cover {
+  position: relative;
+  inline-size: min(100%, 60rem, 118vh);
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-sm);
+  overflow: hidden;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(70% 90% at 50% 50%, rgba(var(--color-accent-rgb), 0.16), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  box-shadow: var(--shadow-lg), var(--shadow-accent);
+  cursor: pointer;
+}
+
+/* Poster and silent preview, both added by salesVideo.js once they exist. */
+.sales__cover img,
+.sales__cover video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.sales__play {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(64px, 9vw, 104px);
+  block-size: clamp(64px, 9vw, 104px);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.sales__play svg {
+  inline-size: 52%;
+  block-size: 52%;
+}
+
+/* One slow ring, so the eye finds the button before it reads anything. */
+.sales__play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  animation: salesPulse 2.2s var(--ease-out) infinite;
+}
+
+@keyframes salesPulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+
+.sales__cover:hover .sales__play,
+.video-card__cover:hover .sales__play {
+  transform: scale(1.07);
+}
+
+.sales__start {
+  position: relative;
+  z-index: 1;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(4, 12, 24, 0.72);
+  font-family: var(--font-data);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* --- shared round X -------------------------------------------------------- */
+.round-close {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.round-close:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.round-close:focus-visible {
+  border-radius: 50%;
+}
+
+.round-close svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* --- cinema dialog --------------------------------------------------------- */
+/* reset.css zeroes every margin, which also un-centres a native <dialog>. */
+.cinema {
+  margin: auto;
+  inline-size: min(94vw, 76rem, calc((100dvh - 9rem) * 16 / 9));
+  max-inline-size: none;
+  max-block-size: none;
+  overflow: visible;
+  border: none;
+  background: none;
+  color: var(--color-text);
+}
+
+.cinema::backdrop {
+  background: rgba(4, 12, 24, 0.9);
+}
+
+.cinema__player {
+  --vplayer-ratio: 16 / 9;
+}
+
+/* The hover lift is for a player sitting in a page, not one filling the screen. */
+.cinema__player:not(.is-missing) .vplayer__frame:hover {
+  transform: none;
+}
+
+.cinema__player .vplayer__video {
+  object-fit: contain;
+}
+
+.cinema__player .vplayer__missing {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  font-size: var(--fs-lead);
+  color: var(--color-text);
+}
+
+.cinema__close {
+  margin-block-end: var(--space-sm);
+  margin-inline-start: auto;
+}
+
+/* The page behind a dialog must not scroll. */
+html.has-dialog {
+  overflow: hidden;
+}
+
+/* --- corner card ----------------------------------------------------------- */
+.video-card {
+  position: fixed;
+  z-index: calc(var(--z-nav) - 1);
+  inset-inline-end: var(--gutter);
+  inset-block-end: var(--gutter);
+  inline-size: 17rem;
+  animation: cardIn var(--duration-base) var(--ease-out);
+}
+
+.video-card[hidden] {
+  display: none;
+}
+
+@keyframes cardIn {
+  from { transform: translateY(24px); opacity: 0; }
+}
+
+.video-card__cover {
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  text-align: start;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-surface), var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+
+.video-card__play {
+  flex: none;
+  inline-size: 52px;
+  block-size: 52px;
+}
+
+.video-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.video-card__close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -24px;
+  inset-inline-end: -10px;
+}
+
+@media (max-width: 767px) {
+  .video-card {
+    /* Clear of the sticky "Book a call" bar, whose height stickyCta.js publishes. */
+    inset-block-end: calc(var(--sticky-cta-height, 74px) + var(--space-sm));
+    inline-size: 15rem;
+  }
+
+  .video-card__title {
+    font-size: 1.05rem;
+  }
+}
+
+html[dir="rtl"] .sales__title {
+  line-height: 1.4;
+}
+
+html[dir="rtl"] .video-card__title {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+html[dir="rtl"] .sales bdi {
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sales__play::after,
+  .video-card {
+    animation: none;
+  }
+
+  .sales__play::after {
+    content: none;
+  }
+}
