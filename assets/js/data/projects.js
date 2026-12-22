@@ -1,5 +1,5 @@
 // The Work section: Before / After pairs, by views.
-// "After" is one of our reels — the ten highest-viewed ones, best first. Each
+// "After" is one of our reels — hand-picked, best first. Each
 // screenshot in assets/images/reels/ already shows its view count; `views`
 // here is what the card prints under it, in the volt "after" figure.
 // "Before" is the same coach's reel from before they worked with us. Those
@@ -17,13 +17,9 @@ window.ZH.projects = [
   { after: "reel-01", views: "2.4M", before: null, beforeViews: null },
   { after: "reel-02", views: "2.4M", before: null, beforeViews: null },
   { after: "reel-05", views: "2.2M", before: null, beforeViews: null },
-  { after: "reel-07", views: "1.9M", before: null, beforeViews: null },
   { after: "reel-03", views: "1.3M", before: null, beforeViews: null },
-  { after: "reel-10", views: "1.3M", before: null, beforeViews: null },
-  { after: "reel-12", views: "1M", before: null, beforeViews: null },
   { after: "reel-15", views: "1M", before: null, beforeViews: null },
   { after: "reel-04", views: "987K", before: null, beforeViews: null },
-  { after: "reel-17", views: "924K", before: null, beforeViews: null },
 ].map(function (pair) {
   var dir = (window.ZH.base || "") + "assets/images/reels/";
   return {
